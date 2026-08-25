@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Speaking Practice | English</title>
+	<link rel="stylesheet" href="../grammer/grammar-lesson.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+	<style>
+		:root {
+			--ink: #020202;
+			--muted: #000000;
+			--paper: #ffffff;
+			--cream: #ffffff;
+			--line: #060606;
+			--green: #008080;
+			--green-dark: #008080;
+			--mint: #e8e9ea;
+			--coral: #95033b;
+			--yellow: #e8e9ea;
+		}
+
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body {
+			margin: 0;
+			background: var(--paper);
+			color: var(--ink);
+			font-family: "DM Sans", sans-serif;
+			line-height: 1.5;
+		}
+		a { color: inherit; text-decoration: none; }
+		button { font: inherit; cursor: pointer; }
+		.topbar {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			width: min(1160px, calc(100% - 40px));
+			margin: auto;
+			padding: 24px 0;
+			border-bottom: 1px solid var(--line);
+		}
+		.brand { color: var(--ink); font-size: 1.3rem; font-weight: bold; }
+		.brand span { color: var(--green); }
+		.back-link { color: var(--muted); font: 600 .82rem/1.2 Arial, sans-serif; }
+		.back-link:hover { color: var(--green); }
+		main { width: min(1160px, calc(100% - 40px)); margin: auto; }
+		h1, h2, h3 { font-family: sans-serif; }
+		.hero { padding: 52px 0; max-width: 800px; }
+		.eyebrow {
+			margin: 0 0 14px;
+			color: var(--coral);
+			font: 700 .72rem/1 Arial, sans-serif;
+			letter-spacing: .13em;
+			text-transform: uppercase;
+		}
+		h1 { margin: 10px 0 0; max-width: 720px; color: var(--green); font-size: clamp(2.5rem, 6vw, 4.8rem); line-height: 1.08; }
+		.hero p:not(.eyebrow) { max-width: 590px; margin: 24px 0 0; color: var(--muted); font-size: 1.12rem; }
+		.layout { display: grid; grid-template-columns: 1.25fr .75fr; gap: 22px; padding-bottom: 80px; }
+		.panel { border: 1px solid var(--line); border-radius: 16px; background: var(--cream); box-shadow: 0 8px 16px #c7c7c7, 0 4px 12px rgba(78, 142, 162, .08); }
+		.panel-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 24px; border-bottom: 1px solid var(--line); }
+		.panel h2 { margin: 0; font-size: 1.45rem; letter-spacing: -.025em; }
+		.panel-header small { color: var(--muted); font: .72rem Arial, sans-serif; }
+		.topics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 20px; }
+		.topic {
+			min-height: 102px;
+			padding: 15px;
+			border: 1px solid var(--line);
+			background: transparent;
+			color: var(--ink);
+			text-align: left;
+			transition: .2s ease;
+		}
+		.topic:hover, .topic.active { border-color: var(--green); background: var(--mint); transform: translateY(-2px); }
+		.topic strong { display: block; font-size: 1.05rem; }
+		.topic span { display: block; margin-top: 5px; color: var(--muted); font: .76rem/1.35 Arial, sans-serif; }
+		.practice { padding: 28px; border-radius: 16px; background: var(--green); color: #ffffff; }
+		.practice .eyebrow { color: var(--yellow); }
+		.practice h2 { max-width: 450px; font-size: clamp(1.65rem, 3vw, 2.3rem); }
+		.prompt { margin: 24px 0; padding: 20px; border-left: 3px solid var(--yellow); background: rgba(255,255,255,.14); font-size: 1.18rem; }
+		.prompt-label { margin: 0 0 8px; color: #b9d7c4; font: 700 .68rem Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+		.practice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+		.record-btn, .next-btn {
+			display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border: 0; font: 700 .82rem Arial, sans-serif;
+		}
+		.record-btn { background: var(--mint); color: var(--ink); }
+		.record-btn.recording { background: var(--coral); color: white; }
+		.next-btn { border: 1px solid rgba(255,255,255,.3); background: transparent; color: white; }
+		.timer { color: #b9d7c4; font: .78rem Arial, sans-serif; }
+		.transcript { min-height: 66px; margin-top: 22px; padding: 13px; border: 1px dashed rgba(255,255,255,.28); color: #dcefe3; font: .82rem/1.5 Arial, sans-serif; }
+		.phrases, .full-panel { grid-column: 1 / -1; }
+		.phrase-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+		.phrase { padding: 21px 24px; border-right: 1px solid var(--line); }
+		.phrase:last-child { border-right: 0; }
+		.phrase em { display: block; margin-bottom: 8px; color: var(--coral); font-size: .9rem; }
+		.phrase p { margin: 0; font-size: 1.02rem; }
+		.tip { margin: 0; padding: 18px 24px; border-top: 1px solid var(--line); color: var(--muted); font: .78rem/1.5 Arial, sans-serif; }
+		.content-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; }
+		.content-block { padding: 22px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+		.content-block:nth-child(even) { border-right: 0; }
+		.content-block:nth-last-child(-n + 2) { border-bottom: 0; }
+		.content-block h3 { margin: 0 0 12px; color: var(--green); font-size: 1.08rem; }
+		.content-block p { margin: 7px 0; font-size: .92rem; }
+		.content-block small { color: var(--muted); font: .76rem Arial, sans-serif; }
+		.vocabulary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 20px; }
+		.word { padding: 14px; border: 1px solid var(--line); }
+		.word strong { display: block; color: var(--green); font-family: sans-serif; }
+		.word span { color: var(--muted); font: .76rem Arial, sans-serif; }
+		.dialogue p { margin: 8px 0; }
+		.dialogue b { color: var(--coral); }
+		.listen-btn, .complete-btn { padding: 10px 14px; border: 1px solid var(--line); background: var(--mint); color: var(--ink); font: 700 .76rem Arial, sans-serif; }
+		.listen-btn:hover, .complete-btn:hover { background: var(--green); color: white; }
+		.progress-track { height: 10px; margin: 14px 24px 8px; background: var(--mint); }
+		.progress-bar { width: 0; height: 100%; background: var(--green); transition: width .3s ease; }
+		.progress-copy { display: flex; justify-content: space-between; padding: 0 24px 20px; color: var(--muted); font: .78rem Arial, sans-serif; }
+		@media (max-width: 760px) {
+			.topbar, main { width: min(100% - 28px, 560px); }
+			.topbar { padding: 18px 0; }
+			.hero { padding: 58px 0 38px; }
+			.layout { grid-template-columns: 1fr; padding-bottom: 46px; }
+			.topics { grid-template-columns: 1fr 1fr; padding: 14px; }
+			.topic { min-height: 90px; }
+			.phrase-list { grid-template-columns: 1fr; }
+			.phrase { border-right: 0; border-bottom: 1px solid var(--line); }
+			.phrase:last-child { border-bottom: 0; }
+			.content-grid { grid-template-columns: 1fr; }
+			.content-block, .content-block:nth-child(even) { border-right: 0; }
+			.content-block:nth-last-child(-n + 2) { border-bottom: 1px solid var(--line); }
+			.content-block:last-child { border-bottom: 0; }
+			.vocabulary { grid-template-columns: repeat(2, 1fr); }
+		}
+		@media (max-width: 420px) {
+			.topics { grid-template-columns: 1fr; }
+			.back-link { font-size: .74rem; }
+			.practice { padding: 22px 18px; }
+		}
+		@media (max-width: 360px) { .vocabulary { grid-template-columns: 1fr; } }
+	</style>
+</head>
+<body>
+	<header class="topbar">
+		<a class="brand" href="../page/english-learning.html"><span>&lt;</span>English<span>/&gt;</span></a>
+		<a class="back-link" href="../page/english-learning.html">Back to learning home</a>
+	</header>
+
+	<main>
+		<section class="hero">
+			<p class="eyebrow">Speaking studio / 01</p>
+			<h1>Find your voice in English.</h1>
+			<p>Choose a situation, borrow a few natural phrases, then speak for one minute. Small repetitions build confident conversations.</p>
+		</section>
+
+		<div class="layout">
+			<section class="panel">
+				<div class="panel-header">
+					<h2>Choose a situation</h2>
+					<small id="topicCount">01 / 06</small>
+				</div>
+				<div class="topics" id="topics"></div>
+			</section>
+
+			<section class="practice">
+				<p class="eyebrow">Your one-minute practice</p>
+				<h2 id="practiceTitle">Introduce yourself to a new classmate.</h2>
+				<div class="prompt">
+					<p class="prompt-label">Speaking prompt</p>
+					<p id="promptText">Say your name, where you are from, and one thing you enjoy learning.</p>
+				</div>
+				<div class="practice-actions">
+					<button class="record-btn" id="recordButton" type="button"><span id="recordIcon">&#9679;</span> <span id="recordLabel">Start speaking</span></button>
+					<button class="next-btn" id="nextButton" type="button">New prompt</button>
+					<span class="timer" id="timer">01:00</span>
+				</div>
+				<div class="transcript" id="transcript" aria-live="polite">Your words will appear here when speech recognition is available.</div>
+			</section>
+
+			<section class="panel phrases">
+				<div class="panel-header">
+					<h2>Useful phrases</h2>
+					<small>Sound more natural</small>
+				</div>
+				<div class="phrase-list" id="phrases"></div>
+				<p class="tip">Speaking tip: do not wait for perfect grammar. Keep going, use simple sentences, and pause instead of translating every word.</p>
+			</section>
+
+			<section class="panel full-panel">
+				<div class="panel-header"><h2>Vocabulary for this topic</h2><small>Words to help you speak</small></div>
+				<div class="vocabulary" id="vocabulary"></div>
+			</section>
+
+			<section class="panel full-panel">
+				<div class="panel-header"><h2>Learn, listen, speak</h2><small>Build the complete habit</small></div>
+				<div class="content-grid">
+					<article class="content-block dialogue"><h3>Example conversation</h3><p><b>A:</b> Hi, I am Dara. What is your name?</p><p><b>B:</b> I am Lina. Nice to meet you.</p><p><b>A:</b> Nice to meet you too. What do you enjoy?</p><p><b>B:</b> I enjoy reading and learning languages.</p><button class="listen-btn" type="button" data-listen="Hi, I am Dara. What is your name? I am Lina. Nice to meet you. I enjoy reading and learning languages."><i class="fa-solid fa-volume-high"></i> Listen to conversation</button></article>
+					<article class="content-block"><h3>Questions &amp; answers</h3><p><b>What is your name?</b><br><small>My name is Lina.</small></p><p><b>Where are you from?</b><br><small>I am from Cambodia.</small></p><p><b>What do you like?</b><br><small>I like music and reading.</small></p></article>
+					<article class="content-block"><h3>Pronunciation</h3><p><b>comfortable</b> /KUMF-ter-bul/</p><p><b>vegetable</b> /VEJ-tuh-bul/</p><p><b>world</b> /wurld/</p><small>Say each word slowly, then use it in a full sentence.</small></article>
+					<article class="content-block"><h3>Listening + speaking</h3><p>Listen to the example, pause, and repeat it with the same rhythm.</p><button class="listen-btn" type="button" data-listen="I am learning English because I want to speak with confidence."><i class="fa-solid fa-volume-high"></i> Play and repeat</button></article>
+				</div>
+			</section>
+
+			<section class="panel full-panel">
+				<div class="panel-header"><h2>Your progress</h2><small id="progressLabel">0 of 6 topics completed</small></div>
+				<div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+				<div class="progress-copy"><span>Keep practicing a little every day.</span><button class="complete-btn" id="completeButton" type="button">Mark topic complete</button></div>
+			</section>
+		</div>
+	</main>
+
+	<script>
+		const situations = [
+			{ name: "Introduce yourself", detail: "First conversations", title: "Introduce yourself to a new classmate.", prompt: "Say your name, where you are from, and one thing you enjoy learning.", phrases: [["I am ...", "I am currently learning English."], ["A little about me", "A little about me: I enjoy listening to music."], ["Nice to meet you", "Nice to meet you. I hope we can talk again."]] },
+			{ name: "At a cafe", detail: "Order with confidence", title: "Order your favorite drink at a cafe.", prompt: "Ask for a drink, choose a size, and politely ask how much it costs.", phrases: [["Could I have ...?", "Could I have a small coffee, please?"], ["For here or to go?", "To go, please."], ["How much is it?", "How much is it altogether?"]] },
+			{ name: "Make plans", detail: "Friends and free time", title: "Make a plan with a friend.", prompt: "Suggest an activity this weekend and agree on a time and place.", phrases: [["Are you free ...?", "Are you free on Saturday afternoon?"], ["That sounds great", "That sounds great. What time should we meet?"], ["How about ...?", "How about meeting at the library?"]] },
+			{ name: "Job interview", detail: "Professional English", title: "Answer a simple interview question.", prompt: "Explain one strength you have and give a short example of using it.", phrases: [["I am good at ...", "I am good at organizing my time."], ["In my experience", "In my experience, practice improves my work."], ["I would like to ...", "I would like to grow with your team."]] },
+			{ name: "Give directions", detail: "Help someone navigate", title: "Help a visitor find a place.", prompt: "Explain how to get from the school to a nearby shop or station.", phrases: [["Go straight", "Go straight for two minutes."], ["Turn left at ...", "Turn left at the traffic lights."], ["It is next to ...", "It is next to the bank."]] },
+			{ name: "Share an opinion", detail: "Discuss ideas", title: "Share your opinion about learning online.", prompt: "Say what you think, give one reason, and mention a different point of view.", phrases: [["In my opinion", "In my opinion, online learning is flexible."], ["The reason is ...", "The reason is that I can study anywhere."], ["I see your point", "I see your point, but I prefer classroom practice."]] }
+		];
+		const topics = document.getElementById("topics");
+		const phrases = document.getElementById("phrases");
+		const practiceTitle = document.getElementById("practiceTitle");
+		const promptText = document.getElementById("promptText");
+		const topicCount = document.getElementById("topicCount");
+		const transcript = document.getElementById("transcript");
+		let selected = 0;
+		let recognition;
+		let timerId;
+		let seconds = 60;
+
+		function renderTopics() {
+			topics.innerHTML = situations.map((item, index) => `<button class="topic${index === selected ? " active" : ""}" type="button" data-index="${index}"><strong>${item.name}</strong><span>${item.detail}</span></button>`).join("");
+			topics.querySelectorAll(".topic").forEach(button => button.addEventListener("click", () => selectSituation(Number(button.dataset.index))));
+		}
+
+		function selectSituation(index) {
+			selected = index;
+			const item = situations[index];
+			practiceTitle.textContent = item.title;
+			promptText.textContent = item.prompt;
+			topicCount.textContent = `${String(index + 1).padStart(2, "0")} / ${String(situations.length).padStart(2, "0")}`;
+			phrases.innerHTML = item.phrases.map(phrase => `<article class="phrase"><em>${phrase[0]}</em><p>${phrase[1]}</p></article>`).join("");
+			renderTopics();
+		}
+
+		function updateTimer() {
+			document.getElementById("timer").textContent = `00:${String(seconds).padStart(2, "0")}`;
+		}
+
+		function stopRecording() {
+			if (recognition) recognition.stop();
+			clearInterval(timerId);
+			document.getElementById("recordButton").classList.remove("recording");
+			document.getElementById("recordLabel").textContent = "Start speaking";
+		}
+
+		document.getElementById("recordButton").addEventListener("click", () => {
+			if (timerId) { stopRecording(); return; }
+			seconds = 60;
+			updateTimer();
+			document.getElementById("recordButton").classList.add("recording");
+			document.getElementById("recordLabel").textContent = "Stop speaking";
+			timerId = setInterval(() => {
+				seconds -= 1;
+				updateTimer();
+				if (seconds <= 0) { stopRecording(); seconds = 60; updateTimer(); }
+			}, 1000);
+			if (window.SpeechRecognition || window.webkitSpeechRecognition) {
+				const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+				recognition = new SpeechRecognition();
+				recognition.lang = "en-US";
+				recognition.continuous = true;
+				recognition.interimResults = true;
+				recognition.onresult = event => {
+					transcript.textContent = Array.from(event.results).map(result => result[0].transcript).join(" ");
+				};
+				recognition.onerror = () => { transcript.textContent = "Microphone access was unavailable. Keep speaking aloud and use the timer to guide your practice."; };
+				recognition.onend = () => { if (timerId) recognition.start(); };
+				recognition.start();
+			} else {
+				transcript.textContent = "Speech recognition is not available in this browser. Speak aloud for one minute, then try the prompt again.";
+			}
+		});
+
+		document.getElementById("nextButton").addEventListener("click", () => selectSituation((selected + 1) % situations.length));
+		selectSituation(0);
+	</script>
+</body>
+</html>

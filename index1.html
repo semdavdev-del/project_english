@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Personal portfolio of a first-year Information Technology student.">
+
+    <title>Your Name | IT Student Portfolio</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="sytle1.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="container navbar">
+
+            <a href="#home" class="logo">
+                <span>Dev</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#journey" class="nav-link">Journey</a>
+                <a href="#contact" class="nav-link">Contact</a>
+
+            </nav>
+
+            <div class="nav-buttons">
+
+                <button class="theme-btn" id="themeBtn">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <button class="menu-btn" id="menuBtn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-glow glow-one"></div>
+            <div class="hero-glow glow-two"></div>
+
+            <div class="container hero-container">
+
+                <div class="hero-content">
+
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-code"></i>
+                        Welcome to my portfolio
+                    </div>
+
+                    <h1>
+                        Hi, I'm
+                        <span>Sem Dav</span>
+                    </h1>
+
+                    <h2>
+                        <span id="typingText"></span>
+                    </h2>
+
+                    <p class="hero-description">
+                        I'm a first-year Information Technology student
+                        passionate about programming, web development,
+                        and learning new technologies.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#contact" class="btn btn-primary">
+                            Contact Me
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                        <a href="#projects" class="btn btn-secondary">
+                            View Projects
+                        </a>
+
+                    </div>
+
+                    <div class="social-links">
+
+                        <a href="https://github.com/semdavdev-del" target="_blank" aria-label="GitHub">
+
+                            <i class="fa-brands fa-github"></i>
+
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/sem-dav-47241242b/" target="_blank" aria-label="LinkedIn">
+
+                            <i class="fa-brands fa-linkedin-in"></i>
+
+                        </a>
+
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sem.dav.dev@gmail.com" target="_blank"
+                            aria-label="Email">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROFILE -->
+
+                <div class="hero-profile">
+
+                    <div class="profile-background"></div>
+
+                    <div class="profile-card">
+
+                        <div class="profile-photo">
+
+                            <!-- Profile Image -->
+                            <img id="profileImage" src="./image1.png" class="profile-img">
+
+                            <!-- Default Icon -->
+                            <div class="profile-placeholder" id="profilePlaceholder">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+
+                            <!-- Upload Button -->
+                            <label for="profileUpload" class="upload-photo-btn">
+                                <i class="fa-solid fa-camera"></i>
+                            </label>
+
+                            <input type="file" id="profileUpload" accept="image/*" hidden>
+
+                        </div>
+
+                        <div class="profile-name">
+                            Sem Dav
+                        </div>
+
+                        <div class="profile-role">
+                            IT Student
+                        </div>
+
+                    </div>
+
+
+                    <div class="floating-tech tech-html">
+                        <i class="fa-brands fa-html5"></i>
+                        <span>HTML</span>
+                    </div>
+
+                    <div class="floating-tech tech-css">
+                        <i class="fa-brands fa-css3-alt"></i>
+                        <span>CSS</span>
+                    </div>
+
+                    <div class="floating-tech tech-js">
+                        <i class="fa-brands fa-js"></i>
+                        <span>JavaScript</span>
+                    </div>
+
+                </div>
+
+
+                <div class="scroll-indicator">
+                    <span>Scroll Down</span>
+                    <i class="fa-solid fa-arrow-down"></i>
+                </div>
+
+        </section>
+
+
+        <!-- ================= ABOUT ================= -->
+
+        <section class="section about" id="about">
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <span class="section-tag">
+                        ABOUT ME
+                    </span>
+
+                    <h2>
+                        Get to know
+                        <span>me</span>
+                    </h2>
+
+                    <p>
+                        A student developer who is always ready to learn,
+                        practice, and improve.
+                    </p>
+
+                </div>
+
+
+                <div class="about-grid">
+
+                    <div class="about-code">
+
+                        <div class="code-window">
+
+                            <div class="code-top">
+
+                                <span></span>
+                                <span></span>
+                                <span></span>
+
+                            </div>
+
+                            <div class="code-body">
+
+                                <pre>
+<span class="purple">const</span> student = {
+
+    name: <span class="green">"Your Name"</span>,
+
+    major:
+      <span class="green">"Information Technology"</span>,
+
+    year: <span class="blue">1</span>,
+
+    passion:
+      <span class="green">"Software Development"</span>,
+
+    goal:
+      <span class="green">"Software Engineer"</span>
+};
+</pre>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="about-content">
+
+                        <h3>
+                            I'm a beginner developer
+                            with big goals.
+                        </h3>
+
+                        <p>
+                            I am currently studying Information Technology
+                            as a first-year university student. I enjoy
+                            exploring how websites, applications, and
+                            software are designed and developed.
+                        </p>
+
+                        <p>
+                            Right now, I am focusing on improving my
+                            foundation in HTML, CSS, JavaScript,
+                            programming fundamentals, and Git/GitHub.
+                        </p>
+
+
+                        <div class="about-details">
+
+                            <div class="detail-box">
+
+                                <span>Major</span>
+                                <strong>
+                                    Information Technology
+                                </strong>
+
+                            </div>
+
+                            <div class="detail-box">
+
+                                <span>Study Year</span>
+                                <strong>
+                                    First Year
+                                </strong>
+
+                            </div>
+
+                            <div class="detail-box">
+
+                                <span>Current Focus</span>
+                                <strong>
+                                    Web Development
+                                </strong>
+
+                            </div>
+
+                            <div class="detail-box">
+
+                                <span>Status</span>
+                                <strong class="status">
+                                    <i></i>
+                                    Learning
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SKILLS ================= -->
+
+        <section class="section skills" id="skills">
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <span class="section-tag">
+                        MY SKILLS
+                    </span>
+
+                    <h2>
+                        Skills I'm
+                        <span>building</span>
+                    </h2>
+
+                    <p>
+                        Technologies and personal skills that
+                        I am currently learning.
+                    </p>
+
+                </div>
+
+
+                <div class="skills-grid">
+
+                    <!-- HTML -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-top">
+
+                            <div class="skill-icon html">
+                                <i class="fa-brands fa-html5"></i>
+                            </div>
+
+                            <span>90%</span>
+
+                        </div>
+
+                        <h3>HTML</h3>
+
+                        <p>Web Structure</p>
+
+                        <div class="progress">
+                            <span style="width: 90%;"></span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- CSS -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-top">
+
+                            <div class="skill-icon css">
+                                <i class="fa-brands fa-css3-alt"></i>
+                            </div>
+
+                            <span>85%</span>
+
+                        </div>
+
+                        <h3>CSS</h3>
+
+                        <p>Web Design & Styling</p>
+
+                        <div class="progress">
+                            <span style="width: 85%;"></span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- JavaScript -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-top">
+
+                            <div class="skill-icon javascript">
+                                <i class="fa-brands fa-js"></i>
+                            </div>
+
+                            <span>65%</span>
+
+                        </div>
+
+                        <h3>JavaScript</h3>
+
+                        <p>Web Interaction</p>
+
+                        <div class="progress">
+                            <span style="width: 65%;"></span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Programming -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-top">
+
+                            <div class="skill-icon programming">
+                                <i class="fa-solid fa-terminal"></i>
+                            </div>
+
+                            <span>60%</span>
+
+                        </div>
+
+                        <h3>Programming</h3>
+
+                        <p>Python / Java / C</p>
+
+                        <div class="progress">
+                            <span style="width: 60%;"></span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Git -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-top">
+
+                            <div class="skill-icon git">
+                                <i class="fa-brands fa-git-alt"></i>
+                            </div>
+
+                            <span>65%</span>
+
+                        </div>
+
+                        <h3>Git & GitHub</h3>
+
+                        <p>Version Control</p>
+
+                        <div class="progress">
+                            <span style="width: 65%;"></span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Teamwork -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-top">
+
+                            <div class="skill-icon teamwork">
+                                <i class="fa-solid fa-people-group"></i>
+                            </div>
+
+                            <span>80%</span>
+
+                        </div>
+
+                        <h3>Teamwork</h3>
+
+                        <p>Collaboration & Communication</p>
+
+                        <div class="progress">
+                            <span style="width: 80%;"></span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= EDUCATION ================= -->
+
+        <section class="section education" id="education">
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <span class="section-tag">
+                        EDUCATION
+                    </span>
+
+                    <h2>
+                        My
+                        <span>education</span>
+                    </h2>
+
+                    <p>
+                        My current academic journey.
+                    </p>
+
+                </div>
+
+
+                <div class="education-timeline">
+
+                    <div class="timeline-line"></div>
+
+                    <div class="education-item">
+
+                        <div class="timeline-icon">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+
+                        <div class="education-card">
+
+                            <span class="education-date">
+                                2026 - Present
+                            </span>
+
+                            <h3>
+                                Information Technology
+                            </h3>
+
+                            <h4>
+                                Passerelles numériques Cambodia (PNC)
+                            </h4>
+
+                            <p>
+                                Currently studying Information Technology
+                                as a first-year student and learning
+                                programming fundamentals, web development,
+                                computer systems, and IT concepts.
+                            </p>
+
+                            <div class="education-tags">
+
+                                <span>Year 1</span>
+                                <span>IT</span>
+                                <span>University</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PROJECTS ================= -->
+
+        <section class="section projects" id="projects">
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <span class="section-tag">
+                        MY PROJECTS
+                    </span>
+
+                    <h2>
+                        Learning through
+                        <span>projects</span>
+                    </h2>
+
+                    <p>
+                        Beginner projects that help me practice
+                        real development skills.
+                    </p>
+
+                </div>
+
+
+                <!-- FILTER -->
+
+                <div class="project-filters">
+
+                    <button class="filter active" data-filter="all">
+                        All
+                    </button>
+
+                    <button class="filter" data-filter="web">
+                        Web
+                    </button>
+
+                    <button class="filter" data-filter="practice">
+                        Practice
+                    </button>
+
+                </div>
+
+
+                <div class="projects-grid">
+
+
+                    <!-- PROJECT 1 -->
+
+                    <article class="project-card" data-category="web">
+
+                        <div class="project-image ecommerce">
+
+                            <i class="fa-solid fa-cart-shopping"></i>
+
+                            <span>
+                                Learning Project
+                            </span>
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <div class="project-number">
+                                01
+                            </div>
+
+                            <h3>
+                                Mini E-Commerce Website
+                            </h3>
+
+                            <p>
+                                A beginner shopping website created
+                                to practice responsive layouts,
+                                product cards, navigation,
+                                and JavaScript interaction.
+                            </p>
+
+                            <div class="technology">
+
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+
+                            </div>
+
+                            <a class="project-btn" href="page/v-project.html" target="_blank" rel="noopener noreferrer">
+
+                                View Project
+
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PROJECT 2 -->
+
+                    <article class="project-card" data-category="practice">
+
+                        <div class="project-image todo">
+
+                            <i class="fa-solid fa-list-check"></i>
+
+                            <span>
+                                Practice Project
+                            </span>
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <div class="project-number">
+                                02
+                            </div>
+
+                            <h3>
+                                Task Management App
+                            </h3>
+
+                            <p>
+                                A simple task management project
+                                created to practice JavaScript,
+                                DOM manipulation, and user interaction.
+                            </p>
+
+                            <div class="technology">
+
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JS</span>
+
+                            </div>
+
+                            <a class="project-btn" href="page/task-management.html" target="_blank"
+                                rel="noopener noreferrer">
+
+                                View Project
+
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PROJECT 3 -->
+
+                    <article class="project-card" data-category="web">
+
+                        <div class="project-image learning">
+
+                            <i class="fa-solid fa-book-open"></i>
+
+                            <span>
+                                Learning Project
+                            </span>
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <div class="project-number">
+                                03
+                            </div>
+
+                            <h3>
+                                English Learning Website
+                            </h3>
+
+                            <p>
+                                A simple educational website concept
+                                containing speaking, reading,
+                                vocabulary, and practice sections.
+                            </p>
+
+                            <div class="technology">
+
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+
+                            </div>
+
+                            <a class="project-btn" href="page/english-learning.html" target="_blank"
+                                rel="noopener noreferrer">
+
+                                View Project
+
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= JOURNEY ================= -->
+
+        <section class="section journey" id="journey">
+
+            <div class="container">
+
+                <div class="journey-box">
+
+                    <div class="journey-text">
+
+                        <span class="section-tag">
+                            LEARNING JOURNEY
+                        </span>
+
+                        <h2>
+                            From student
+                            to <span>software engineer</span>.
+                        </h2>
+
+                        <p>
+                            My goal is to build strong foundations
+                            in programming, web development,
+                            software engineering, and modern technologies.
+                        </p>
+
+                        <p>
+                            During my university journey,
+                            I want to create real projects,
+                            improve my problem-solving skills,
+                            and gain experience working with others.
+                        </p>
+
+
+                        <div class="goals">
+
+                            <div class="goal">
+                                <i class="fa-solid fa-check"></i>
+                                Learn Web Development
+                            </div>
+
+                            <div class="goal">
+                                <i class="fa-solid fa-check"></i>
+                                Build Real Projects
+                            </div>
+
+                            <div class="goal">
+                                <i class="fa-solid fa-check"></i>
+                                Improve Programming
+                            </div>
+
+                            <div class="goal">
+                                <i class="fa-solid fa-check"></i>
+                                Become a Software Engineer
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="journey-stats">
+
+                        <div class="stat">
+                            <strong>01</strong>
+                            <span>Year Student</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>06+</strong>
+                            <span>Skills Learning</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>03+</strong>
+                            <span>Practice Projects</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>∞</strong>
+                            <span>Curiosity</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CONTACT ================= -->
+
+        <section class="section contact" id="contact">
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <span class="section-tag">
+                        CONTACT
+                    </span>
+
+                    <h2>
+                        Let's
+                        <span>connect</span>
+                    </h2>
+
+                    <p>
+                        Feel free to contact me for questions,
+                        ideas, or opportunities.
+                    </p>
+
+                </div>
+
+
+                <div class="contact-grid">
+
+
+                    <div class="contact-info">
+
+                        <h3>
+                            Let's talk.
+                        </h3>
+
+                        <p>
+                            I'm always interested in learning,
+                            meeting other developers, and discussing
+                            technology.
+                        </p>
+
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+
+                            <div>
+
+                                <span>Email</span>
+
+                                <strong>
+                                    sem.dav.dev@gmail.com
+                                </strong>
+
+                            </div>
+
+                            <button class="copy-btn" id="copyEmail">
+
+                                <i class="fa-regular fa-copy"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+
+                            <div>
+
+                                <span>Location</span>
+
+                                <a href="https://maps.app.goo.gl/CYFrJeyAYXSQhUX49" target="_blank"
+                                    rel="noopener noreferrer" title="Open Cambodia in Google Maps">
+                                    <strong>
+                                        Cambodia
+                                    </strong>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="contact-social">
+
+                            <a href="https://github.com/" target="_blank">
+
+                                <i class="fa-brands fa-github"></i>
+
+                            </a>
+
+                            <a href="https://www.linkedin.com/" target="_blank">
+
+                                <i class="fa-brands fa-linkedin-in"></i>
+
+                            </a>
+
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sem.dav.dev@gmail.com"
+                                target="_blank" aria-label="Email">
+                                <i class="fa-solid fa-envelope"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FORM -->
+
+                    <form class="contact-form" id="contactForm">
+
+                        <div class="input-row">
+
+                            <div class="input-group">
+
+                                <label for="name">
+                                    Your Name
+                                </label>
+
+                                <input type="text" id="name" placeholder="Enter your name" required>
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label for="email">
+                                    Email Address
+                                </label>
+
+                                <input type="email" id="email" placeholder="Enter your email" required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label for="subject">
+                                Subject
+                            </label>
+
+                            <input type="text" id="subject" placeholder="Enter subject" required>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label for="message">
+                                Message
+                            </label>
+
+                            <textarea id="message" rows="6" placeholder="Write your message..." required></textarea>
+
+                        </div>
+
+
+                        <button type="submit" class="btn btn-primary submit-btn">
+
+                            Send Message
+
+                            <i class="fa-solid fa-paper-plane"></i>
+
+                        </button>
+
+                        <p id="formMessage"></p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div>
+
+                <a href="#home" class="logo">
+                    <span>&lt;</span>Dev<span>/&gt;</span>
+                </a>
+
+                <p>
+                    First Year IT Student ·
+                    Aspiring Software Developer
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            © <span id="year"></span>
+            Your Name. All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= PROJECT MODAL ================= -->
+
+    <div class="modal" id="projectModal">
+
+        <div class="modal-box">
+
+            <button class="modal-close" id="modalClose">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+            <span class="section-tag">
+                PROJECT DETAILS
+            </span>
+
+            <h2 id="modalTitle">
+                Project Title
+            </h2>
+
+            <p id="modalDescription">
+                Project description.
+            </p>
+
+            <div class="modal-tech" id="modalTech">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= TOAST ================= -->
+
+    <div class="toast" id="toast">
+
+        <i class="fa-solid fa-check"></i>
+
+        <span>
+            Email copied!
+        </span>
+
+    </div>
+
+
+    <!-- ================= BACK TO TOP ================= -->
+
+    <button class="back-top" id="backTop">
+
+        <i class="fa-solid fa-arrow-up"></i>
+
+    </button>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

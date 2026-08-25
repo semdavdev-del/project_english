@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Projects created by Sem Dav.">
+	<title>My Projects | Sem Dav</title>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+	<link rel="stylesheet" href="../sytle1.css">
+
+	<style>
+		.projects-page {
+			min-height: 100vh;
+			padding: 145px 0 90px;
+		}
+
+		.projects-intro {
+			max-width: 680px;
+			margin-bottom: 38px;
+		}
+
+		.projects-intro h1 {
+			margin-top: 18px;
+			font-size: clamp(2.5rem, 6vw, 4.5rem);
+			line-height: 1.05;
+			letter-spacing: -2px;
+		}
+
+		.projects-intro h1 span {
+			color: var(--primary-light);
+		}
+
+		.projects-intro p {
+			margin-top: 20px;
+			color: var(--muted);
+		}
+
+		.project-tools {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 20px;
+			margin-bottom: 30px;
+		}
+
+		.project-search {
+			width: min(100%, 280px);
+			padding: 11px 14px 11px 40px;
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			outline: none;
+			background: var(--card);
+			color: var(--text);
+			font: inherit;
+			font-size: 0.78rem;
+		}
+
+		.search-box {
+			position: relative;
+		}
+
+		.search-box i {
+			position: absolute;
+			top: 50%;
+			left: 14px;
+			color: var(--muted);
+			transform: translateY(-50%);
+		}
+
+		.project-search:focus {
+			border-color: var(--primary);
+		}
+
+		.project-card {
+			display: flex;
+			flex-direction: column;
+		}
+
+		.project-content {
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+		}
+
+		.project-btn {
+			margin-top: auto;
+			padding-top: 18px;
+		}
+
+		.empty-projects {
+			display: none;
+			padding: 45px 20px;
+			border: 1px dashed var(--border);
+			border-radius: 18px;
+			color: var(--muted);
+			text-align: center;
+		}
+
+		@media (max-width: 700px) {
+			.projects-page {
+				padding-top: 120px;
+			}
+
+			.project-tools {
+				align-items: stretch;
+				flex-direction: column-reverse;
+			}
+
+			.project-search {
+				width: 100%;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<header class="header">
+		<div class="container navbar">
+			<a href="../index1.html" class="logo"><span>&lt;</span>Dev<span>/&gt;</span></a>
+
+			<nav class="nav-menu" id="navMenu">
+				<a href="../index1.html" class="nav-link">Home</a>
+				<a href="../index1.html#about" class="nav-link">About</a>
+				<a href="../index1.html#skills" class="nav-link">Skills</a>
+				<a href="../index1.html#education" class="nav-link">Education</a>
+				<a href="project.html" class="nav-link active">Projects</a>
+				<a href="../index1.html#journey" class="nav-link">Journey</a>
+				<a href="../index1.html#contact" class="nav-link">Contact</a>
+			</nav>
+
+			<div class="nav-buttons">
+				<button class="theme-btn" id="themeBtn" aria-label="Switch to light theme" title="Switch to light theme">
+					<i class="fa-solid fa-moon"></i>
+				</button>
+				<button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" title="Open navigation menu" aria-expanded="false">
+					<i class="fa-solid fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</header>
+
+	<main class="projects-page">
+		<div class="container">
+			<div class="projects-intro">
+				<span class="section-tag">PROJECT ARCHIVE</span>
+				<h1>Things I have <span>built</span>.</h1>
+				<p>Explore my practice work and learning projects. Search or filter the collection, then open a project to see it in action.</p>
+			</div>
+
+			<div class="project-tools">
+				<div class="project-filters" aria-label="Filter projects">
+					<button class="filter active" type="button" data-filter="all">All</button>
+					<button class="filter" type="button" data-filter="web">Web</button>
+					<button class="filter" type="button" data-filter="practice">Practice</button>
+				</div>
+
+				<label class="search-box" aria-label="Search projects">
+					<i class="fa-solid fa-magnifying-glass"></i>
+					<input class="project-search" id="projectSearch" type="search" placeholder="Search projects...">
+				</label>
+			</div>
+
+			<div class="projects-grid" id="projectsGrid">
+				<article class="project-card" data-category="web" data-name="mini e-commerce website">
+					<div class="project-image ecommerce">
+						<i class="fa-solid fa-cart-shopping"></i>
+						<span>Learning Project</span>
+					</div>
+					<div class="project-content">
+						<div class="project-number">01</div>
+						<h3>Mini E-Commerce Website</h3>
+						<p>A responsive shopping website with product cards, navigation, and JavaScript interactions.</p>
+						<div class="technology"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+						<a class="project-btn" href="v-project.html">Open project <i class="fa-solid fa-arrow-right"></i></a>
+					</div>
+				</article>
+
+				<article class="project-card" data-category="practice" data-name="task management app">
+					<div class="project-image todo">
+						<i class="fa-solid fa-list-check"></i>
+						<span>Practice Project</span>
+					</div>
+					<div class="project-content">
+						<div class="project-number">02</div>
+						<h3>Task Management App</h3>
+						<p>A task management project for practicing JavaScript, DOM manipulation, and user interaction.</p>
+						<div class="technology"><span>HTML</span><span>CSS</span><span>JS</span></div>
+						<a class="project-btn" href="task-management.html">Open project <i class="fa-solid fa-arrow-right"></i></a>
+					</div>
+				</article>
+
+				<article class="project-card" data-category="web" data-name="english learning website">
+					<div class="project-image learning">
+						<i class="fa-solid fa-book-open"></i>
+						<span>Learning Project</span>
+					</div>
+					<div class="project-content">
+						<div class="project-number">03</div>
+						<h3>English Learning Website</h3>
+						<p>An educational website concept with speaking, reading, vocabulary, and practice sections.</p>
+						<div class="technology"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+						<a class="project-btn" href="english-learning.html">Open project <i class="fa-solid fa-arrow-right"></i></a>
+					</div>
+				</article>
+			</div>
+
+			<p class="empty-projects" id="emptyProjects">No projects match your search.</p>
+		</div>
+	</main>
+
+	<script src="../script.js"></script>
+	<script>
+		const filterButtons = document.querySelectorAll(".filter");
+		const projectCards = document.querySelectorAll(".project-card");
+		const projectSearch = document.getElementById("projectSearch");
+		const emptyProjects = document.getElementById("emptyProjects");
+		let activeFilter = "all";
+
+		function updateProjects() {
+			const searchTerm = projectSearch.value.trim().toLowerCase();
+			let visibleProjects = 0;
+
+			projectCards.forEach((card) => {
+				const matchesFilter = activeFilter === "all" || card.dataset.category === activeFilter;
+				const matchesSearch = card.dataset.name.includes(searchTerm);
+				const isVisible = matchesFilter && matchesSearch;
+
+				card.classList.toggle("hidden", !isVisible);
+				if (isVisible) visibleProjects += 1;
+			});
+
+			emptyProjects.style.display = visibleProjects === 0 ? "block" : "none";
+		}
+
+		filterButtons.forEach((button) => {
+			button.addEventListener("click", () => {
+				activeFilter = button.dataset.filter;
+				filterButtons.forEach((item) => item.classList.toggle("active", item === button));
+				updateProjects();
+			});
+		});
+
+		projectSearch.addEventListener("input", updateProjects);
+	</script>
+</body>
+
+</html>

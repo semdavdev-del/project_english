@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>English Learning Website | Sem Dav</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #07111f;
+            color: #e7eef7;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+
+        /* =====================================================
+           VARIABLES
+        ===================================================== */
+
+        :root {
+
+            --bg: #07111f;
+            --bg2: #0b1728;
+            --card: #0d1b2d;
+            --card-hover: #102239;
+
+            --text: #e7eef7;
+            --muted: #94a7bb;
+
+            --primary: #3b82f6;
+            --primary-light: #60a5fa;
+            --cyan: #22d3ee;
+            --green: #22c55e;
+            --orange: #f59e0b;
+            --purple: #a855f7;
+
+            --border:
+                rgba(255, 255, 255, 0.08);
+
+            --shadow:
+                0 20px 60px rgba(0, 0, 0, 0.25);
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .header {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            z-index: 1000;
+
+            background:
+                rgba(7, 17, 31, 0.88);
+
+            backdrop-filter: blur(15px);
+
+            border-bottom:
+                1px solid var(--border);
+        }
+
+
+        .navbar {
+
+            width: min(1100px, 90%);
+
+            height: 74px;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .logo {
+
+            font-size: 1.4rem;
+
+            font-weight: 800;
+
+            letter-spacing: -1px;
+        }
+
+
+        .logo span {
+            color: var(--primary-light);
+        }
+
+
+        .back-link {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: var(--muted);
+
+            font-size: 0.82rem;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+
+        .back-link:hover {
+
+            color:
+                var(--primary-light);
+
+            transform:
+                translateX(-3px);
+        }
+
+
+        /* =====================================================
+           CONTAINER
+        ===================================================== */
+
+        .container {
+
+            width: min(1100px, 90%);
+
+            margin: auto;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+
+            padding-top: 145px;
+
+            padding-bottom: 65px;
+        }
+
+
+        .project-label {
+
+            display: inline-block;
+
+            padding: 7px 13px;
+
+            border:
+                1px solid rgba(59, 130, 246, 0.25);
+
+            border-radius: 50px;
+
+            background:
+                rgba(59, 130, 246, 0.08);
+
+            color:
+                var(--primary-light);
+
+            font-size: 0.7rem;
+
+            font-weight: 800;
+
+            letter-spacing: 1px;
+        }
+
+
+        .hero h1 {
+
+            max-width: 800px;
+
+            margin-top: 18px;
+
+            font-size:
+                clamp(2.4rem, 6vw, 4.4rem);
+
+            line-height: 1.08;
+
+            letter-spacing: -2.5px;
+        }
+
+
+        .hero h1 span {
+
+            color:
+                var(--primary-light);
+        }
+
+
+        .hero-description {
+
+            max-width: 760px;
+
+            margin-top: 20px;
+
+            color:
+                var(--muted);
+
+            font-size: 1rem;
+        }
+
+
+        .project-meta {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 25px;
+        }
+
+
+        .project-meta span {
+
+            padding: 7px 12px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 50px;
+
+            background:
+                var(--card);
+
+            color:
+                var(--muted);
+
+            font-size: 0.7rem;
+        }
+
+
+        /* =====================================================
+           LEARNING APP PREVIEW
+        ===================================================== */
+
+        .preview {
+
+            margin-top: 20px;
+        }
+
+
+        .preview-title {
+
+            margin-bottom: 15px;
+
+            font-size: 1rem;
+
+            font-weight: 700;
+        }
+
+
+        .app-window {
+
+            overflow: hidden;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(135deg,
+                    #0d1b2d,
+                    #102d48);
+
+            box-shadow:
+                var(--shadow);
+        }
+
+
+        .window-top {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            padding: 13px 15px;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.06);
+        }
+
+
+        .window-top span {
+
+            width: 9px;
+            height: 9px;
+
+            border-radius: 50%;
+
+            background: #526a82;
+        }
+
+
+        .app-content {
+
+            padding: 30px;
+        }
+
+
+        /* NAVIGATION */
+
+        .app-nav {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+
+            padding-bottom: 18px;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.06);
+        }
+
+
+        .app-logo {
+
+            color:
+                var(--primary-light);
+
+            font-size: 1rem;
+
+            font-weight: 800;
+        }
+
+
+        .app-links {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 18px;
+        }
+
+
+        .app-links span {
+
+            color:
+                #7f94a9;
+
+            font-size: 0.65rem;
+        }
+
+
+        /* APP HERO */
+
+        .app-hero {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            align-items: center;
+
+            gap: 35px;
+
+            padding: 40px 10px;
+        }
+
+
+        .app-hero h2 {
+
+            max-width: 500px;
+
+            font-size:
+                clamp(1.5rem, 3vw, 2.4rem);
+
+            line-height: 1.2;
+        }
+
+
+        .app-hero h2 span {
+
+            color:
+                var(--primary-light);
+        }
+
+
+        .app-hero p {
+
+            margin-top: 12px;
+
+            color:
+                #7f94a9;
+
+            font-size: 0.73rem;
+        }
+
+
+        .start-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            margin-top: 15px;
+
+            padding: 9px 15px;
+
+            border-radius: 8px;
+
+            background:
+                var(--primary);
+
+            color: white;
+
+            font-size: 0.67rem;
+
+            font-weight: 700;
+        }
+
+
+        /* LESSON CARDS */
+
+        .lesson-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 12px;
+        }
+
+
+        .lesson-card {
+
+            position: relative;
+
+            display: block;
+
+            min-height: 145px;
+
+            padding: 18px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.06);
+
+            border-radius: 13px;
+
+            background:
+                #0d1b2d;
+
+            color: white;
+
+            transition:
+                transform 0.3s ease,
+                border-color 0.3s ease,
+                background 0.3s ease;
+        }
+
+
+        .lesson-card:hover {
+
+            transform:
+                translateY(-6px);
+
+            border-color:
+                rgba(59, 130, 246, 0.4);
+
+            background:
+                #102239;
+        }
+
+
+        .lesson-icon {
+
+            font-size: 1.35rem;
+
+            color:
+                var(--primary-light);
+        }
+
+
+        .lesson-card h3 {
+
+            margin-top: 10px;
+
+            font-size: 0.82rem;
+        }
+
+
+        .lesson-card p {
+
+            margin-top: 3px;
+
+            color:
+                #7f94a9;
+
+            font-size: 0.63rem;
+        }
+
+
+        .lesson-link {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            margin-top: 12px;
+
+            color:
+                var(--primary-light);
+
+            font-size: 0.62rem;
+
+            font-weight: 700;
+        }
+
+
+        .lesson-link i {
+
+            font-size: 0.58rem;
+
+            transition:
+                transform 0.3s ease;
+        }
+
+
+        .lesson-card:hover .lesson-link i {
+
+            transform:
+                translateX(4px);
+        }
+
+
+        .speaking .lesson-icon {
+            color: var(--cyan);
+        }
+
+        .vocabulary .lesson-icon {
+            color: var(--orange);
+        }
+
+        .practice .lesson-icon {
+            color: var(--green);
+        }
+
+
+        /* =====================================================
+           SECTION
+        ===================================================== */
+
+        .section {
+
+            padding: 80px 0;
+        }
+
+
+        .section-title {
+
+            max-width: 650px;
+
+            margin-bottom: 35px;
+        }
+
+
+        .section-label {
+
+            color:
+                var(--primary-light);
+
+            font-size: 0.68rem;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+        }
+
+
+        .section-title h2 {
+
+            margin-top: 8px;
+
+            font-size:
+                clamp(1.9rem, 4vw, 2.8rem);
+
+            line-height: 1.15;
+        }
+
+
+        .section-title h2 span {
+
+            color:
+                var(--primary-light);
+        }
+
+
+        .section-title p {
+
+            margin-top: 12px;
+
+            color:
+                var(--muted);
+
+            font-size: 0.85rem;
+        }
+
+
+        /* =====================================================
+           INFO
+        ===================================================== */
+
+        .info-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+        }
+
+
+        .info-card {
+
+            padding: 25px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 16px;
+
+            background:
+                var(--card);
+
+            transition: 0.3s;
+        }
+
+
+        .info-card:hover {
+
+            transform:
+                translateY(-5px);
+
+            border-color:
+                rgba(59, 130, 246, 0.35);
+        }
+
+
+        .info-icon {
+
+            width: 46px;
+            height: 46px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 11px;
+
+            background:
+                rgba(59, 130, 246, 0.08);
+
+            color:
+                var(--primary-light);
+        }
+
+
+        .info-card h3 {
+
+            margin-top: 15px;
+
+            font-size: 1rem;
+        }
+
+
+        .info-card p {
+
+            margin-top: 8px;
+
+            color:
+                var(--muted);
+
+            font-size: 0.76rem;
+        }
+
+
+        /* =====================================================
+           TECHNOLOGY
+        ===================================================== */
+
+        .technology {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 8px;
+
+            margin-top: 14px;
+        }
+
+
+        .technology span {
+
+            padding: 5px 10px;
+
+            border-radius: 6px;
+
+            background:
+                rgba(59, 130, 246, 0.1);
+
+            color:
+                var(--primary-light);
+
+            font-size: 0.65rem;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           FEATURES
+        ===================================================== */
+
+        .features {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 13px;
+        }
+
+
+        .feature {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 15px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 12px;
+
+            background:
+                var(--card);
+        }
+
+
+        .feature i {
+
+            width: 30px;
+            height: 30px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 50%;
+
+            background:
+                rgba(34, 211, 238, 0.08);
+
+            color:
+                var(--cyan);
+
+            font-size: 0.65rem;
+        }
+
+
+        .feature span {
+
+            color:
+                var(--muted);
+
+            font-size: 0.75rem;
+
+            font-weight: 600;
+        }
+
+
+        /* =====================================================
+           LEARNED
+        ===================================================== */
+
+        .learned {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 13px;
+        }
+
+
+        .learned-card {
+
+            padding: 18px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 12px;
+
+            background:
+                var(--card);
+        }
+
+
+        .learned-card strong {
+
+            display: block;
+
+            font-size: 0.82rem;
+        }
+
+
+        .learned-card p {
+
+            margin-top: 6px;
+
+            color:
+                var(--muted);
+
+            font-size: 0.73rem;
+        }
+
+
+        /* =====================================================
+           BUTTONS
+        ===================================================== */
+
+        .buttons {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+
+            margin-top: 25px;
+        }
+
+
+        .btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 12px 18px;
+
+            border-radius: 9px;
+
+            font-size: 0.76rem;
+
+            font-weight: 700;
+
+            transition: 0.3s;
+        }
+
+
+        .btn-primary {
+
+            background:
+                var(--primary);
+
+            color: white;
+        }
+
+
+        .btn-secondary {
+
+            border:
+                1px solid var(--border);
+
+            background:
+                var(--card);
+
+            color:
+                var(--text);
+        }
+
+
+        .btn:hover {
+
+            transform:
+                translateY(-3px);
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 850px) {
+
+            .info-grid {
+
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+
+            .app-hero {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .navbar {
+
+                height: 65px;
+            }
+
+
+            .back-link {
+
+                font-size: 0;
+            }
+
+
+            .back-link i {
+
+                font-size: 1rem;
+            }
+
+
+            .hero {
+
+                padding-top: 115px;
+            }
+
+
+            .app-content {
+
+                padding: 20px;
+            }
+
+
+            .app-links {
+
+                display: none;
+            }
+
+
+            .lesson-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .info-grid,
+            .features,
+            .learned {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+    ===================================================== -->
+
+    <header class="header">
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+
+                <span>&lt;</span>Dev<span>/&gt;</span>
+
+            </a>
+
+
+            <a href="../index1.html" class="back-link">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Projects
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN
+    ===================================================== -->
+
+    <main>
+
+
+        <!-- =================================================
+             HERO
+        ================================================== -->
+
+        <section class="hero">
+
+            <div class="container">
+
+                <span class="project-label">
+                    LEARNING PROJECT
+                </span>
+
+
+                <h1>
+
+                    English
+                    <span>Learning Website</span>
+
+                </h1>
+
+
+                <p class="hero-description">
+
+                    A simple educational website concept
+                    containing speaking, reading, vocabulary,
+                    and practice sections.
+
+                    This project was created to practice
+                    responsive layouts, navigation,
+                    educational UI design, and basic
+                    JavaScript interaction.
+
+                </p>
+
+
+                <div class="project-meta">
+
+                    <span>
+                        <i class="fa-solid fa-code"></i>
+                        HTML
+                    </span>
+
+
+                    <span>
+                        <i class="fa-brands fa-css3-alt"></i>
+                        CSS
+                    </span>
+
+
+                    <span>
+                        <i class="fa-brands fa-js"></i>
+                        JavaScript
+                    </span>
+
+
+                    <span>
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        Learning Project
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             PREVIEW
+        ================================================== -->
+
+        <section class="preview">
+
+            <div class="container">
+
+                <div class="preview-title">
+                    Interactive Learning Preview
+                </div>
+
+
+                <div class="app-window">
+
+
+                    <!-- WINDOW -->
+
+                    <div class="window-top">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+
+                    <div class="app-content">
+
+
+                        <!-- NAV -->
+
+                        <div class="app-nav">
+
+                            <div class="app-logo">
+                                LearnEnglish
+                            </div>
+
+
+                            <div class="app-links">
+
+                                <span>Home</span>
+                                <span>Speaking</span>
+                                <span>Reading</span>
+                                <span>Vocabulary</span>
+                                <span>Practice</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- APP HERO -->
+
+                        <div class="app-hero">
+
+
+                            <div>
+
+                                <h2>
+
+                                    Improve Your
+                                    <span>English Skills</span>
+
+                                </h2>
+
+
+                                <p>
+
+                                    Learn through speaking,
+                                    reading, vocabulary,
+                                    and interactive practice.
+
+                                </p>
+
+
+                                <a href="../grammer/grammer.html" class="start-btn">
+
+                                    Start Learning
+
+                                    <i class="fa-solid fa-arrow-right"></i>
+
+                                </a>
+
+                            </div>
+
+
+                            <!-- LESSON CARDS -->
+
+                            <div class="lesson-grid">
+
+
+                                <!-- READING -->
+
+                                <a href="../english/reading.html" class="lesson-card">
+
+                                    <i class="fa-solid fa-book-open lesson-icon"></i>
+
+
+                                    <h3>
+                                        Reading
+                                    </h3>
+
+
+                                    <p>
+                                        Improve reading skills
+                                    </p>
+
+
+                                    <span class="lesson-link">
+
+                                        Learn More
+
+                                        <i class="fa-solid fa-arrow-right"></i>
+
+                                    </span>
+
+                                </a>
+
+
+                                <!-- SPEAKING -->
+
+                                <a href="../speaking/speak.html" class="lesson-card speaking">
+
+                                    <i class="fa-solid fa-microphone lesson-icon"></i>
+
+
+                                    <h3>
+                                        Speaking
+                                    </h3>
+
+
+                                    <p>
+                                        Practice conversation
+                                    </p>
+
+
+                                    <span class="lesson-link">
+
+                                        Start Practice
+
+                                        <i class="fa-solid fa-arrow-right"></i>
+
+                                    </span>
+
+                                </a>
+
+
+                                <!-- VOCABULARY -->
+
+                                <a href="../vocabulary/vocabulary.html" class="lesson-card vocabulary">
+
+                                    <i class="fa-solid fa-language lesson-icon"></i>
+
+
+                                    <h3>
+                                        Vocabulary
+                                    </h3>
+
+
+                                    <p>
+                                        Learn new words
+                                    </p>
+
+
+                                    <span class="lesson-link">
+
+                                        Learn Words
+
+                                        <i class="fa-solid fa-arrow-right"></i>
+
+                                    </span>
+
+                                </a>
+
+
+                                <!-- PRACTICE -->
+
+                                <a href="../grammer/grammer.html" class="lesson-card practice">
+
+                                    <i class="fa-solid fa-pen-to-square lesson-icon"></i>
+
+
+                                    <h3>
+                                        Grammar
+                                    </h3>
+
+
+                                    <p>
+                                        Learn about grammar
+                                    </p>
+
+
+                                    <span class="lesson-link">
+
+                                        Start Lesson
+
+                                        <i class="fa-solid fa-arrow-right"></i>
+
+                                    </span>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             PROJECT OVERVIEW
+        ================================================== -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span class="section-label">
+                        PROJECT OVERVIEW
+                    </span>
+
+
+                    <h2>
+
+                        About this
+                        <span>project</span>
+
+                    </h2>
+
+
+                    <p>
+
+                        This project was created as a beginner
+                        educational website to practice front-end
+                        development and user-friendly interface design.
+
+                    </p>
+
+                </div>
+
+
+                <div class="info-grid">
+
+
+                    <div class="info-card">
+
+                        <div class="info-icon">
+
+                            <i class="fa-solid fa-bullseye"></i>
+
+                        </div>
+
+
+                        <h3>
+                            Project Goal
+                        </h3>
+
+
+                        <p>
+
+                            Create a simple learning platform
+                            where users can explore different
+                            English learning activities.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <div class="info-icon">
+
+                            <i class="fa-solid fa-code"></i>
+
+                        </div>
+
+
+                        <h3>
+                            Technologies
+                        </h3>
+
+
+                        <div class="technology">
+
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                            <span>Font Awesome</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <div class="info-icon">
+
+                            <i class="fa-solid fa-layer-group"></i>
+
+                        </div>
+
+
+                        <h3>
+                            Project Type
+                        </h3>
+
+
+                        <p>
+
+                            Learning Project /
+                            Educational Website
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FEATURES
+        ================================================== -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span class="section-label">
+                        FEATURES
+                    </span>
+
+
+                    <h2>
+
+                        What I
+                        <span>built</span>
+
+                    </h2>
+
+                </div>
+
+
+                <div class="features">
+
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Speaking Practice Section
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Reading Lessons
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Vocabulary Section
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Practice Activities
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Responsive Layout
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Clean Educational UI
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             LEARNING
+        ================================================== -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span class="section-label">
+                        LEARNING JOURNEY
+                    </span>
+
+
+                    <h2>
+
+                        What I
+                        <span>learned</span>
+
+                    </h2>
+
+
+                    <p>
+
+                        Skills and concepts I practiced
+                        while building this project.
+
+                    </p>
+
+                </div>
+
+
+                <div class="learned">
+
+
+                    <div class="learned-card">
+
+                        <strong>
+                            Responsive Web Design
+                        </strong>
+
+
+                        <p>
+
+                            Learned how to create layouts
+                            that adapt to desktop, tablet,
+                            and mobile screens.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="learned-card">
+
+                        <strong>
+                            Navigation Design
+                        </strong>
+
+
+                        <p>
+
+                            Practiced creating clear navigation
+                            between different learning sections.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="learned-card">
+
+                        <strong>
+                            Card-Based UI
+                        </strong>
+
+
+                        <p>
+
+                            Learned how to organize educational
+                            content using reusable card layouts.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="learned-card">
+
+                        <strong>
+                            JavaScript Interaction
+                        </strong>
+
+
+                        <p>
+
+                            Practiced basic interactions and
+                            user actions using JavaScript.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             LINKS
+        ================================================== -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span class="section-label">
+                        PROJECT LINKS
+                    </span>
+
+
+                    <h2>
+
+                        Explore the
+                        <span>project</span>
+
+                    </h2>
+
+                </div>
+
+
+                <div class="buttons">
+
+
+                    <a href="https://github.com/" target="_blank" class="btn btn-primary">
+
+                        <i class="fa-brands fa-github"></i>
+
+                        GitHub
+
+                    </a>
+
+
+                    <a href="../index1.html" class="btn btn-secondary">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                        Back to Portfolio
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

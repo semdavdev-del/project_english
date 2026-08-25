@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Task Management App - Project Showcase by Sem Dav">
+
+    <title>Task Management App | Sem Dav</title>
+
+
+    <!-- GOOGLE FONT -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            font-family: "Inter", sans-serif;
+
+            background: #07111f;
+
+            color: #e7eef7;
+
+            line-height: 1.7;
+
+            overflow-x: hidden;
+        }
+
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+
+        button {
+            cursor: pointer;
+        }
+
+
+        /* =====================================================
+           VARIABLES
+        ===================================================== */
+
+        :root {
+
+            --bg: #07111f;
+
+            --bg2: #0b1728;
+
+            --card: #0d1b2d;
+
+            --card2: #102239;
+
+            --text: #e7eef7;
+
+            --muted: #94a7bb;
+
+            --primary: #3b82f6;
+
+            --primary-light: #60a5fa;
+
+            --cyan: #22d3ee;
+
+            --green: #22c55e;
+
+            --red: #ef4444;
+
+            --border:
+                rgba(255, 255, 255, 0.08);
+
+            --shadow:
+                0 20px 60px rgba(0, 0, 0, 0.25);
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .header {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            z-index: 1000;
+
+            background:
+                rgba(7, 17, 31, 0.88);
+
+            backdrop-filter:
+                blur(15px);
+
+            border-bottom:
+                1px solid var(--border);
+        }
+
+
+        .navbar {
+
+            width: min(1100px, 90%);
+
+            height: 74px;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .logo {
+
+            font-size: 1.4rem;
+
+            font-weight: 800;
+
+            letter-spacing: -1px;
+        }
+
+
+        .logo span {
+            color: var(--primary-light);
+        }
+
+
+        .back-link {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: var(--muted);
+
+            font-size: 0.82rem;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+
+        .back-link:hover {
+
+            color:
+                var(--primary-light);
+
+            transform:
+                translateX(-3px);
+        }
+
+
+        /* =====================================================
+           CONTAINER
+        ===================================================== */
+
+        .container {
+
+            width: min(1100px, 90%);
+
+            margin: auto;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .project-hero {
+
+            padding-top: 145px;
+
+            padding-bottom: 65px;
+        }
+
+
+        .project-label {
+
+            display: inline-block;
+
+            padding: 7px 13px;
+
+            border:
+                1px solid rgba(59, 130, 246, 0.25);
+
+            border-radius: 50px;
+
+            background:
+                rgba(59, 130, 246, 0.08);
+
+            color:
+                var(--primary-light);
+
+            font-size: 0.7rem;
+
+            font-weight: 800;
+
+            letter-spacing: 1px;
+        }
+
+
+        .project-hero h1 {
+
+            max-width: 850px;
+
+            margin-top: 18px;
+
+            font-size:
+                clamp(2.4rem, 6vw, 4.4rem);
+
+            line-height: 1.08;
+
+            letter-spacing: -2.5px;
+        }
+
+
+        .project-hero h1 span {
+
+            color:
+                var(--primary-light);
+        }
+
+
+        .project-description {
+
+            max-width: 760px;
+
+            margin-top: 20px;
+
+            color:
+                var(--muted);
+
+            font-size: 1rem;
+        }
+
+
+        .project-meta {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 25px;
+        }
+
+
+        .project-meta span {
+
+            padding: 7px 12px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 50px;
+
+            background:
+                var(--card);
+
+            color:
+                var(--muted);
+
+            font-size: 0.7rem;
+        }
+
+
+        /* =====================================================
+           APP PREVIEW
+        ===================================================== */
+
+        .preview-wrapper {
+
+            margin-top: 20px;
+        }
+
+
+        .preview-title {
+
+            margin-bottom: 15px;
+
+            font-size: 1rem;
+
+            font-weight: 700;
+        }
+
+
+        .task-preview {
+
+            overflow: hidden;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(135deg,
+                    #0d1b2d,
+                    #0b2942);
+
+            box-shadow:
+                var(--shadow);
+        }
+
+
+        .preview-top {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            padding: 13px 15px;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.06);
+        }
+
+
+        .preview-top span {
+
+            width: 9px;
+            height: 9px;
+
+            border-radius: 50%;
+
+            background:
+                #526a82;
+        }
+
+
+        .task-app {
+
+            width: min(700px, 90%);
+
+            margin: auto;
+
+            padding: 45px 0;
+        }
+
+
+        .task-app-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .task-app-header h2 {
+
+            font-size:
+                clamp(1.4rem, 3vw, 2rem);
+        }
+
+
+        .task-counter {
+
+            padding: 7px 12px;
+
+            border-radius: 50px;
+
+            background:
+                rgba(59, 130, 246, 0.1);
+
+            color:
+                var(--primary-light);
+
+            font-size: 0.7rem;
+
+            font-weight: 700;
+        }
+
+
+        .task-input-area {
+
+            display: flex;
+
+            gap: 10px;
+        }
+
+
+        .task-input-area input {
+
+            flex: 1;
+
+            padding: 13px 15px;
+
+            outline: none;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 10px;
+
+            background:
+                var(--bg);
+
+            color:
+                var(--text);
+
+            font-size: 0.8rem;
+        }
+
+
+        .task-input-area input:focus {
+
+            border-color:
+                var(--primary);
+        }
+
+
+        .add-task {
+
+            padding:
+                0 18px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background:
+                var(--primary);
+
+            color: white;
+
+            font-size: 0.78rem;
+
+            font-weight: 700;
+
+            transition: 0.3s;
+        }
+
+
+        .add-task:hover {
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        .task-list {
+
+            list-style: none;
+
+            margin-top: 20px;
+
+            display: grid;
+
+            gap: 10px;
+        }
+
+
+        .task-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 13px 15px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 10px;
+
+            background:
+                var(--card);
+        }
+
+
+        .task-check {
+
+            width: 23px;
+            height: 23px;
+
+            display: grid;
+
+            place-items: center;
+
+            border:
+                1px solid rgba(34, 197, 94, 0.35);
+
+            border-radius: 50%;
+
+            background:
+                transparent;
+
+            color:
+                transparent;
+
+            font-size: 0.6rem;
+        }
+
+
+        .task-text {
+
+            flex: 1;
+
+            font-size: 0.8rem;
+        }
+
+
+        .task-delete {
+
+            width: 32px;
+            height: 32px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background:
+                rgba(239, 68, 68, 0.08);
+
+            color:
+                var(--red);
+
+            transition: 0.3s;
+        }
+
+
+        .task-delete:hover {
+
+            background:
+                rgba(239, 68, 68, 0.15);
+        }
+
+
+        .task-item.completed {
+
+            opacity: 0.65;
+        }
+
+
+        .task-item.completed .task-check {
+
+            background:
+                var(--green);
+
+            border-color:
+                var(--green);
+
+            color: white;
+        }
+
+
+        .task-item.completed .task-text {
+
+            text-decoration:
+                line-through;
+
+            color:
+                var(--muted);
+        }
+
+
+        /* =====================================================
+           PROJECT SECTION
+        ===================================================== */
+
+        .project-section {
+
+            padding: 80px 0;
+        }
+
+
+        .section-title {
+
+            max-width: 650px;
+
+            margin-bottom: 35px;
+        }
+
+
+        .section-label {
+
+            color:
+                var(--primary-light);
+
+            font-size: 0.68rem;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+        }
+
+
+        .section-title h2 {
+
+            margin-top: 8px;
+
+            font-size:
+                clamp(1.9rem, 4vw, 2.8rem);
+
+            line-height: 1.15;
+        }
+
+
+        .section-title h2 span {
+
+            color:
+                var(--primary-light);
+        }
+
+
+        .section-title p {
+
+            margin-top: 12px;
+
+            color:
+                var(--muted);
+
+            font-size: 0.85rem;
+        }
+
+
+        /* =====================================================
+           INFO CARDS
+        ===================================================== */
+
+        .info-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+        }
+
+
+        .info-card {
+
+            padding: 25px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 16px;
+
+            background:
+                var(--card);
+
+            transition: 0.3s;
+        }
+
+
+        .info-card:hover {
+
+            transform:
+                translateY(-5px);
+
+            border-color:
+                rgba(59, 130, 246, 0.35);
+        }
+
+
+        .info-icon {
+
+            width: 46px;
+            height: 46px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 11px;
+
+            background:
+                rgba(59, 130, 246, 0.08);
+
+            color:
+                var(--primary-light);
+        }
+
+
+        .info-card h3 {
+
+            margin-top: 15px;
+
+            font-size: 1rem;
+        }
+
+
+        .info-card p {
+
+            margin-top: 8px;
+
+            color:
+                var(--muted);
+
+            font-size: 0.76rem;
+        }
+
+
+        /* =====================================================
+           TECHNOLOGIES
+        ===================================================== */
+
+        .technology-list {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 8px;
+
+            margin-top: 14px;
+        }
+
+
+        .technology-list span {
+
+            padding: 5px 10px;
+
+            border-radius: 6px;
+
+            background:
+                rgba(59, 130, 246, 0.1);
+
+            color:
+                var(--primary-light);
+
+            font-size: 0.65rem;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           FEATURES
+        ===================================================== */
+
+        .feature-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 13px;
+        }
+
+
+        .feature-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 15px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 12px;
+
+            background:
+                var(--card);
+        }
+
+
+        .feature-item i {
+
+            width: 30px;
+            height: 30px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 50%;
+
+            background:
+                rgba(34, 211, 238, 0.08);
+
+            color:
+                var(--cyan);
+
+            font-size: 0.65rem;
+        }
+
+
+        .feature-item span {
+
+            color:
+                var(--muted);
+
+            font-size: 0.75rem;
+
+            font-weight: 600;
+        }
+
+
+        /* =====================================================
+           LEARNING
+        ===================================================== */
+
+        .learning-list {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 13px;
+        }
+
+
+        .learning-item {
+
+            padding: 18px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 12px;
+
+            background:
+                var(--card);
+        }
+
+
+        .learning-item strong {
+
+            display: block;
+
+            font-size: 0.82rem;
+        }
+
+
+        .learning-item p {
+
+            margin-top: 6px;
+
+            color:
+                var(--muted);
+
+            font-size: 0.73rem;
+        }
+
+
+        /* =====================================================
+           PROJECT LINKS
+        ===================================================== */
+
+        .project-links {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+
+            margin-top: 25px;
+        }
+
+
+        .project-link {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 9px;
+
+            padding: 12px 18px;
+
+            border-radius: 9px;
+
+            font-size: 0.76rem;
+
+            font-weight: 700;
+
+            transition: 0.3s;
+        }
+
+
+        .project-link.primary {
+
+            background:
+                var(--primary);
+
+            color: white;
+        }
+
+
+        .project-link.secondary {
+
+            border:
+                1px solid var(--border);
+
+            background:
+                var(--card);
+
+            color:
+                var(--text);
+        }
+
+
+        .project-link:hover {
+
+            transform:
+                translateY(-3px);
+        }
+
+
+        /* =====================================================
+           BACK
+        ===================================================== */
+
+        .back-section {
+
+            padding-bottom: 100px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 850px) {
+
+            .info-grid {
+
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .navbar {
+
+                height: 65px;
+            }
+
+
+            .back-link {
+
+                font-size: 0;
+            }
+
+
+            .back-link i {
+
+                font-size: 1rem;
+            }
+
+
+            .project-hero {
+
+                padding-top: 115px;
+            }
+
+
+            .info-grid,
+            .feature-grid,
+            .learning-list {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .task-input-area {
+
+                flex-direction: column;
+            }
+
+
+            .add-task {
+
+                padding: 12px;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+    ===================================================== -->
+
+    <header class="header">
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                <span>&lt;</span>Dev<span>/&gt;</span>
+            </a>
+
+
+            <a href="index.html#projects" class="back-link">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Projects
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN
+    ===================================================== -->
+
+    <main>
+
+
+        <!-- =================================================
+             PROJECT HERO
+        ================================================== -->
+
+        <section class="project-hero">
+
+            <div class="container">
+
+                <span class="project-label">
+                    PRACTICE PROJECT
+                </span>
+
+
+                <h1>
+
+                    Task
+                    <span>Management App</span>
+
+                </h1>
+
+
+                <p class="project-description">
+
+                    A simple task management project created
+                    to practice JavaScript, DOM manipulation,
+                    and user interaction.
+
+                    It allows users to add, complete, and remove
+                    tasks through a clean and responsive interface.
+                    This project helped me improve my understanding
+                    of JavaScript events, dynamic HTML elements,
+                    and basic application logic.
+
+                </p>
+
+
+                <div class="project-meta">
+
+                    <span>
+                        <i class="fa-solid fa-code"></i>
+                        HTML
+                    </span>
+
+
+                    <span>
+                        <i class="fa-brands fa-css3-alt"></i>
+                        CSS
+                    </span>
+
+
+                    <span>
+                        <i class="fa-brands fa-js"></i>
+                        JavaScript
+                    </span>
+
+
+                    <span>
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        Practice Project
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             LIVE PREVIEW
+        ================================================== -->
+
+        <section class="preview-wrapper">
+
+            <div class="container">
+
+                <div class="preview-title">
+
+                    Interactive Project Preview
+
+                </div>
+
+
+                <div class="task-preview">
+
+
+                    <!-- TOP BAR -->
+
+                    <div class="preview-top">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+
+                    <!-- TASK APP -->
+
+                    <div class="task-app">
+
+
+                        <div class="task-app-header">
+
+                            <h2>
+                                My Tasks
+                            </h2>
+
+
+                            <span class="task-counter" id="taskCounter">
+                                0 Tasks
+                            </span>
+
+                        </div>
+
+
+                        <!-- INPUT -->
+
+                        <div class="task-input-area">
+
+                            <input type="text" id="taskInput" placeholder="What do you need to do?">
+
+
+                            <button class="add-task" id="addTask" type="button">
+
+                                Add Task
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- TASK LIST -->
+
+                        <ul class="task-list" id="taskList">
+
+                            <li class="task-item">
+
+                                <button class="task-check" type="button" aria-label="Complete task">
+
+                                    <i class="fa-solid fa-check"></i>
+
+                                </button>
+
+
+                                <span class="task-text">
+                                    Learn JavaScript
+                                </span>
+
+
+                                <button class="task-delete" type="button" aria-label="Delete task">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </li>
+
+
+                            <li class="task-item">
+
+                                <button class="task-check" type="button" aria-label="Complete task">
+
+                                    <i class="fa-solid fa-check"></i>
+
+                                </button>
+
+
+                                <span class="task-text">
+                                    Practice DOM Manipulation
+                                </span>
+
+
+                                <button class="task-delete" type="button" aria-label="Delete task">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </li>
+
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             PROJECT OVERVIEW
+        ================================================== -->
+
+        <section class="project-section">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span class="section-label">
+                        PROJECT OVERVIEW
+                    </span>
+
+
+                    <h2>
+
+                        About this
+                        <span>project</span>
+
+                    </h2>
+
+
+                    <p>
+
+                        This project was created as a practice
+                        project while learning JavaScript
+                        and front-end development.
+
+                    </p>
+
+                </div>
+
+
+                <div class="info-grid">
+
+
+                    <!-- GOAL -->
+
+                    <div class="info-card">
+
+                        <div class="info-icon">
+
+                            <i class="fa-solid fa-bullseye"></i>
+
+                        </div>
+
+
+                        <h3>
+                            Project Goal
+                        </h3>
+
+
+                        <p>
+
+                            Practice JavaScript events,
+                            DOM manipulation, dynamic elements,
+                            and basic application logic.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- TECHNOLOGY -->
+
+                    <div class="info-card">
+
+                        <div class="info-icon">
+
+                            <i class="fa-solid fa-code"></i>
+
+                        </div>
+
+
+                        <h3>
+                            Technologies
+                        </h3>
+
+
+                        <div class="technology-list">
+
+                            <span>HTML5</span>
+
+                            <span>CSS3</span>
+
+                            <span>JavaScript</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TYPE -->
+
+                    <div class="info-card">
+
+                        <div class="info-icon">
+
+                            <i class="fa-solid fa-layer-group"></i>
+
+                        </div>
+
+
+                        <h3>
+                            Project Type
+                        </h3>
+
+
+                        <p>
+
+                            Practice Project /
+                            Learning Project
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FEATURES
+        ================================================== -->
+
+        <section class="project-section">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span class="section-label">
+                        FEATURES
+                    </span>
+
+
+                    <h2>
+
+                        What I
+                        <span>built</span>
+
+                    </h2>
+
+                </div>
+
+
+                <div class="feature-grid">
+
+
+                    <div class="feature-item">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Add New Tasks
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Mark Tasks as Completed
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Delete Tasks
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Task Counter
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Enter Key Support
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Responsive Interface
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             WHAT I LEARNED
+        ================================================== -->
+
+        <section class="project-section">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span class="section-label">
+                        LEARNING JOURNEY
+                    </span>
+
+
+                    <h2>
+
+                        What I
+                        <span>learned</span>
+
+                    </h2>
+
+
+                    <p>
+                        Skills and concepts I practiced
+                        while building this project.
+                    </p>
+
+                </div>
+
+                <div class="learning-list">
+
+
+                    <div class="learning-item">
+
+                        <strong>
+                            JavaScript DOM Manipulation
+                        </strong>
+
+
+                        <p>
+
+                            Learned how to create,
+                            update, and remove HTML
+                            elements using JavaScript.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="learning-item">
+
+                        <strong>
+                            Event Handling
+                        </strong>
+
+
+                        <p>
+
+                            Practiced click events,
+                            keyboard events, and
+                            user interactions.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="learning-item">
+
+                        <strong>
+                            Application Logic
+                        </strong>
+
+
+                        <p>
+
+                            Learned how to manage task
+                            states and update the
+                            interface dynamically.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="learning-item">
+
+                        <strong>
+                            Responsive UI
+                        </strong>
+
+
+                        <p>
+
+                            Practiced designing a task
+                            interface that works on
+                            different screen sizes.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             PROJECT LINKS
+        ================================================== -->
+
+        <section class="project-section">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span class="section-label">
+                        PROJECT LINKS
+                    </span>
+
+
+                    <h2>
+
+                        Explore the
+                        <span>project</span>
+
+                    </h2>
+
+                </div>
+
+
+                <div class="project-links">
+
+
+                    <a href="https://github.com/" target="_blank" class="project-link primary">
+
+                        <i class="fa-brands fa-github"></i>
+
+                        GitHub
+
+                    </a>
+
+
+                    <a href="#" class="project-link secondary">
+
+                        <i class="fa-solid fa-globe"></i>
+
+                        Live Demo
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             BACK
+        ================================================== -->
+
+        <section class="back-section">
+
+            <div class="container">
+
+                <a href="./v-project.html" class="project-link secondary">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Back to Projects
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        /* =================================================
+           ELEMENTS
+        ================================================= */
+
+        const taskInput =
+            document.getElementById("taskInput");
+
+
+        const addTaskButton =
+            document.getElementById("addTask");
+
+
+        const taskList =
+            document.getElementById("taskList");
+
+
+        const taskCounter =
+            document.getElementById("taskCounter");
+
+
+        /* =================================================
+           UPDATE COUNTER
+        ================================================= */
+
+        function updateTaskCounter() {
+
+            const total =
+                taskList.querySelectorAll(
+                    ".task-item"
+                ).length;
+
+
+            taskCounter.textContent =
+                total === 1
+                    ? "1 Task"
+                    : total + " Tasks";
+
+        }
+
+
+        /* =================================================
+           CREATE TASK
+        ================================================= */
+
+        function createTask(text) {
+
+            const taskItem =
+                document.createElement("li");
+
+
+            taskItem.className =
+                "task-item";
+
+
+            taskItem.innerHTML = `
+
+                <button
+                    class="task-check"
+                    type="button"
+                    aria-label="Complete task"
+                >
+
+                    <i class="fa-solid fa-check"></i>
+
+                </button>
+
+
+                <span class="task-text"></span>
+
+
+                <button
+                    class="task-delete"
+                    type="button"
+                    aria-label="Delete task"
+                >
+
+                    <i class="fa-solid fa-trash"></i>
+
+                </button>
+
+            `;
+
+
+            const textElement =
+                taskItem.querySelector(
+                    ".task-text"
+                );
+
+
+            textElement.textContent =
+                text;
+
+
+            const checkButton =
+                taskItem.querySelector(
+                    ".task-check"
+                );
+
+
+            const deleteButton =
+                taskItem.querySelector(
+                    ".task-delete"
+                );
+
+
+            /* COMPLETE TASK */
+
+            checkButton.addEventListener(
+                "click",
+                function () {
+
+                    taskItem.classList.toggle(
+                        "completed"
+                    );
+
+                }
+            );
+
+
+            /* DELETE TASK */
+
+            deleteButton.addEventListener(
+                "click",
+                function () {
+
+                    taskItem.remove();
+
+                    updateTaskCounter();
+
+                }
+            );
+
+
+            taskList.appendChild(
+                taskItem
+            );
+
+
+            updateTaskCounter();
+
+        }
+
+
+        /* =================================================
+           ADD TASK
+        ================================================== */
+
+        function addTask() {
+
+            const text =
+                taskInput.value.trim();
+
+
+            if (text === "") {
+
+                taskInput.focus();
+
+                return;
+
+            }
+
+
+            createTask(text);
+
+
+            taskInput.value = "";
+
+            taskInput.focus();
+
+        }
+
+
+        /* =================================================
+           ADD BUTTON
+        ================================================== */
+
+        addTaskButton.addEventListener(
+            "click",
+            addTask
+        );
+
+
+        /* =================================================
+           ENTER KEY
+        ================================================== */
+
+        taskInput.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (
+                    event.key === "Enter"
+                ) {
+
+                    addTask();
+
+                }
+
+            }
+        );
+
+
+        /* =================================================
+           EXISTING TASKS
+        ================================================== */
+
+        const existingChecks =
+            document.querySelectorAll(
+                ".task-check"
+            );
+
+
+        existingChecks.forEach(
+            function (button) {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        const task =
+                            button.closest(
+                                ".task-item"
+                            );
+
+
+                        task.classList.toggle(
+                            "completed"
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+        /* =================================================
+           EXISTING DELETE BUTTONS
+        ================================================== */
+
+        const existingDeletes =
+            document.querySelectorAll(
+                ".task-delete"
+            );
+
+
+        existingDeletes.forEach(
+            function (button) {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        const task =
+                            button.closest(
+                                ".task-item"
+                            );
+
+
+                        task.remove();
+
+                        updateTaskCounter();
+
+                    }
+                );
+
+            }
+        );
+
+
+        /* =================================================
+           FIRST COUNTER
+        ================================================= */
+
+        updateTaskCounter();
+
+    </script>
+
+
+</body>
+
+</html>

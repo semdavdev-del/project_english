@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Mini E-Commerce Website - Project Showcase by Sem Dav">
+
+    <title>Mini E-Commerce Website | Sem Dav</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+
+            background: #07111f;
+
+            color: #e7eef7;
+
+            line-height: 1.7;
+
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+
+        /* =====================================================
+           VARIABLES
+        ===================================================== */
+
+        :root {
+
+            --bg: #07111f;
+
+            --bg2: #0b1728;
+
+            --card: #0d1b2d;
+
+            --card2: #102239;
+
+            --text: #e7eef7;
+
+            --muted: #94a7bb;
+
+            --primary: #3b82f6;
+
+            --primary-light: #60a5fa;
+
+            --cyan: #22d3ee;
+
+            --border: rgba(255, 255, 255, 0.08);
+
+            --shadow:
+                0 20px 60px rgba(0, 0, 0, 0.25);
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .header {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            z-index: 1000;
+
+            background:
+                rgba(7, 17, 31, 0.85);
+
+            backdrop-filter:
+                blur(15px);
+
+            border-bottom:
+                1px solid var(--border);
+        }
+
+        .navbar {
+
+            width: min(1100px, 90%);
+
+            height: 74px;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+        .logo {
+
+            font-size: 1.4rem;
+
+            font-weight: 800;
+
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+
+            color:
+                var(--primary-light);
+        }
+
+        .back-link {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color:
+                var(--muted);
+
+            font-size: 0.82rem;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+
+            color:
+                var(--primary-light);
+
+            transform:
+                translateX(-3px);
+        }
+
+
+        /* =====================================================
+           CONTAINER
+        ===================================================== */
+
+        .container {
+
+            width: min(1100px, 90%);
+
+            margin: auto;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .project-hero {
+
+            padding-top: 145px;
+
+            padding-bottom: 70px;
+        }
+
+        .project-label {
+
+            display: inline-block;
+
+            padding: 7px 13px;
+
+            border:
+                1px solid rgba(59, 130, 246, 0.25);
+
+            border-radius: 50px;
+
+            background:
+                rgba(59, 130, 246, 0.08);
+
+            color:
+                var(--primary-light);
+
+            font-size: 0.7rem;
+
+            font-weight: 800;
+
+            letter-spacing: 1px;
+        }
+
+        .project-hero h1 {
+
+            max-width: 850px;
+
+            margin-top: 18px;
+
+            font-size:
+                clamp(2.4rem, 6vw, 4.4rem);
+
+            line-height: 1.08;
+
+            letter-spacing: -2.5px;
+        }
+
+        .project-hero h1 span {
+
+            color:
+                var(--primary-light);
+        }
+
+        .project-description {
+
+            max-width: 760px;
+
+            margin-top: 20px;
+
+            color:
+                var(--muted);
+
+            font-size: 1rem;
+        }
+
+        .project-meta {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 25px;
+        }
+
+        .project-meta span {
+
+            padding: 7px 12px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 50px;
+
+            background:
+                var(--card);
+
+            color:
+                var(--muted);
+
+            font-size: 0.7rem;
+        }
+
+
+        /* =====================================================
+           PROJECT PREVIEW
+        ===================================================== */
+
+        .preview-wrapper {
+
+            margin-top: 20px;
+        }
+
+        .preview-title {
+
+            margin-bottom: 15px;
+
+            color:
+                var(--text);
+
+            font-size: 1rem;
+
+            font-weight: 700;
+        }
+
+        .project-preview {
+
+            position: relative;
+
+            min-height: 420px;
+
+            overflow: hidden;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(135deg,
+                    #0d1b2d,
+                    #102c46);
+
+            box-shadow:
+                var(--shadow);
+        }
+
+        .preview-glow {
+
+            position: absolute;
+
+            width: 320px;
+            height: 320px;
+
+            top: -100px;
+            right: -80px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(59, 130, 246, 0.16);
+
+            filter: blur(80px);
+        }
+
+        .preview-window {
+
+            position: absolute;
+
+            top: 45px;
+            left: 6%;
+
+            width: 88%;
+
+            min-height: 315px;
+
+            overflow: hidden;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            border-radius: 14px;
+
+            background:
+                #081321;
+
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .window-bar {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            padding: 12px 14px;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .window-bar span {
+
+            width: 9px;
+            height: 9px;
+
+            border-radius: 50%;
+
+            background: #526a82;
+        }
+
+        .window-content {
+
+            padding: 25px;
+        }
+
+        .fake-nav {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding-bottom: 20px;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .fake-logo {
+
+            color:
+                var(--primary-light);
+
+            font-size: 1rem;
+
+            font-weight: 800;
+        }
+
+        .fake-links {
+
+            display: flex;
+
+            gap: 20px;
+        }
+
+        .fake-links span {
+
+            color:
+                #7f94a9;
+
+            font-size: 0.65rem;
+        }
+
+        .fake-content {
+
+            display: grid;
+
+            grid-template-columns:
+                0.9fr 1.1fr;
+
+            align-items: center;
+
+            gap: 30px;
+
+            padding: 35px 15px;
+        }
+
+        .fake-content h3 {
+
+            font-size:
+                clamp(1.2rem, 3vw, 2rem);
+        }
+
+        .fake-content h3 span {
+
+            color:
+                var(--primary-light);
+        }
+
+        .fake-content p {
+
+            margin-top: 10px;
+
+            color:
+                #7f94a9;
+
+            font-size: 0.7rem;
+        }
+
+        .fake-button {
+
+            display: inline-block;
+
+            margin-top: 15px;
+
+            padding: 8px 14px;
+
+            border-radius: 7px;
+
+            background:
+                var(--primary);
+
+            color: white;
+
+            font-size: 0.65rem;
+
+            font-weight: 700;
+        }
+
+        .fake-products {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 12px;
+        }
+
+        .fake-product {
+
+            height: 95px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.06);
+
+            border-radius: 10px;
+
+            background:
+                #0d1b2d;
+
+            color:
+                var(--primary-light);
+
+            font-size: 1.4rem;
+        }
+
+
+        /* =====================================================
+           INFO SECTION
+        ===================================================== */
+
+        .project-section {
+
+            padding: 80px 0;
+        }
+
+        .section-title {
+
+            max-width: 650px;
+
+            margin-bottom: 35px;
+        }
+
+        .section-label {
+
+            color:
+                var(--primary-light);
+
+            font-size: 0.68rem;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+
+            margin-top: 8px;
+
+            font-size:
+                clamp(1.9rem, 4vw, 2.8rem);
+
+            line-height: 1.15;
+        }
+
+        .section-title h2 span {
+
+            color:
+                var(--primary-light);
+        }
+
+        .section-title p {
+
+            margin-top: 12px;
+
+            color:
+                var(--muted);
+
+            font-size: 0.85rem;
+        }
+
+
+        /* =====================================================
+           GRID CARDS
+        ===================================================== */
+
+        .info-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+        }
+
+        .info-card {
+
+            padding: 25px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 16px;
+
+            background:
+                var(--card);
+
+            transition: 0.3s;
+        }
+
+        .info-card:hover {
+
+            transform:
+                translateY(-5px);
+
+            border-color:
+                rgba(59, 130, 246, 0.35);
+        }
+
+        .info-icon {
+
+            width: 46px;
+            height: 46px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 11px;
+
+            background:
+                rgba(59, 130, 246, 0.08);
+
+            color:
+                var(--primary-light);
+
+            font-size: 1.1rem;
+        }
+
+        .info-card h3 {
+
+            margin-top: 15px;
+
+            font-size: 1rem;
+        }
+
+        .info-card p {
+
+            margin-top: 8px;
+
+            color:
+                var(--muted);
+
+            font-size: 0.76rem;
+        }
+
+
+        /* =====================================================
+           TECHNOLOGIES
+        ===================================================== */
+
+        .technology-list {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 8px;
+
+            margin-top: 14px;
+        }
+
+        .technology-list span {
+
+            padding: 5px 10px;
+
+            border-radius: 6px;
+
+            background:
+                rgba(59, 130, 246, 0.1);
+
+            color:
+                var(--primary-light);
+
+            font-size: 0.65rem;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           FEATURES
+        ===================================================== */
+
+        .feature-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 13px;
+        }
+
+        .feature-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 15px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 12px;
+
+            background:
+                var(--card);
+        }
+
+        .feature-item i {
+
+            width: 30px;
+            height: 30px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 50%;
+
+            background:
+                rgba(34, 211, 238, 0.08);
+
+            color:
+                var(--cyan);
+
+            font-size: 0.65rem;
+        }
+
+        .feature-item span {
+
+            color:
+                var(--muted);
+
+            font-size: 0.75rem;
+
+            font-weight: 600;
+        }
+
+
+        /* =====================================================
+           LEARNING
+        ===================================================== */
+
+        .learning-list {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 13px;
+        }
+
+        .learning-item {
+
+            padding: 18px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 12px;
+
+            background:
+                var(--card);
+        }
+
+        .learning-item strong {
+
+            display: block;
+
+            font-size: 0.82rem;
+        }
+
+        .learning-item p {
+
+            margin-top: 6px;
+
+            color:
+                var(--muted);
+
+            font-size: 0.73rem;
+        }
+
+
+        /* =====================================================
+           LINKS
+        ===================================================== */
+
+        .project-links {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+
+            margin-top: 30px;
+        }
+
+        .project-link {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 9px;
+
+            padding: 12px 18px;
+
+            border-radius: 9px;
+
+            font-size: 0.76rem;
+
+            font-weight: 700;
+
+            transition: 0.3s;
+        }
+
+        .project-link.primary {
+
+            background:
+                var(--primary);
+
+            color: white;
+        }
+
+        .project-link.secondary {
+
+            border:
+                1px solid var(--border);
+
+            background:
+                var(--card);
+
+            color:
+                var(--text);
+        }
+
+        .project-link:hover {
+
+            transform:
+                translateY(-3px);
+        }
+
+
+        /* =====================================================
+           BACK
+        ===================================================== */
+
+        .back-section {
+
+            padding:
+                0 0 100px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 850px) {
+
+            .info-grid {
+
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+            .fake-content {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .navbar {
+
+                height: 65px;
+            }
+
+            .back-link {
+
+                font-size: 0;
+            }
+
+            .back-link i {
+
+                font-size: 1rem;
+            }
+
+            .project-hero {
+
+                padding-top: 115px;
+            }
+
+            .project-preview {
+
+                min-height: 350px;
+            }
+
+            .preview-window {
+
+                top: 30px;
+
+                width: 92%;
+
+                left: 4%;
+            }
+
+            .fake-links {
+
+                display: none;
+            }
+
+            .info-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+            .feature-grid,
+            .learning-list {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+    ===================================================== -->
+
+    <header class="header">
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+
+                <span>&lt;</span>Dev<span>/&gt;</span>
+
+            </a>
+
+
+            <a href="index.html#projects" class="back-link">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Projects
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN
+    ===================================================== -->
+
+    <main>
+
+
+        <!-- =================================================
+             PROJECT HERO
+        ================================================== -->
+
+        <section class="project-hero">
+
+            <div class="container">
+
+                <span class="project-label">
+                    LEARNING PROJECT
+                </span>
+
+
+                <h1>
+                    Mini
+                    <span>E-Commerce Website</span>
+                </h1>
+
+
+                <p class="project-description">
+
+                    A beginner shopping website created to
+                    practice responsive layouts, product cards,
+                    navigation, and JavaScript interaction.
+
+                    This project helped me understand how to
+                    structure a modern website and create
+                    interactive user interface components.
+
+                </p>
+
+
+                <div class="project-meta">
+
+                    <span>
+                        <i class="fa-solid fa-code"></i>
+                        HTML
+                    </span>
+
+                    <span>
+                        <i class="fa-brands fa-css3-alt"></i>
+                        CSS
+                    </span>
+
+                    <span>
+                        <i class="fa-brands fa-js"></i>
+                        JavaScript
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-user-graduate"></i>
+                        Beginner Project
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             PROJECT PREVIEW
+        ================================================== -->
+
+        <section class="preview-wrapper">
+
+            <div class="container">
+
+                <div class="preview-title">
+
+                    Project Preview
+
+                </div>
+
+
+                <div class="project-preview">
+
+                    <div class="preview-glow"></div>
+
+
+                    <div class="preview-window">
+
+                        <div class="window-bar">
+
+                            <span></span>
+                            <span></span>
+                            <span></span>
+
+                        </div>
+
+
+                        <div class="window-content">
+
+
+                            <div class="fake-nav">
+
+                                <div class="fake-logo">
+                                    MiniShop
+                                </div>
+
+
+                                <div class="fake-links">
+
+                                    <span>Home</span>
+                                    <span>Products</span>
+                                    <span>Categories</span>
+                                    <span>Contact</span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="fake-content">
+
+
+                                <div>
+
+                                    <h3>
+
+                                        Simple &
+                                        <span>Modern</span>
+                                        Shopping UI
+
+                                    </h3>
+
+
+                                    <p>
+
+                                        Practice project focused
+                                        on responsive design,
+                                        cards, navigation and
+                                        JavaScript interaction.
+
+                                    </p>
+
+
+                                    <span class="fake-button">
+                                        Explore
+                                    </span>
+
+                                </div>
+
+
+                                <div class="fake-products">
+
+                                    <div class="fake-product">
+                                        <i class="fa-solid fa-headphones"></i>
+                                    </div>
+
+                                    <div class="fake-product">
+                                        <i class="fa-solid fa-keyboard"></i>
+                                    </div>
+
+                                    <div class="fake-product">
+                                        <i class="fa-solid fa-mobile-screen"></i>
+                                    </div>
+
+                                    <div class="fake-product">
+                                        <i class="fa-solid fa-laptop"></i>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             ABOUT PROJECT
+        ================================================== -->
+
+        <section class="project-section">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span class="section-label">
+                        PROJECT OVERVIEW
+                    </span>
+
+                    <h2>
+                        About this
+                        <span>project</span>
+                    </h2>
+
+                    <p>
+
+                        This project was created as a learning
+                        experience while studying web development.
+
+                    </p>
+
+                </div>
+
+
+                <div class="info-grid">
+
+
+                    <div class="info-card">
+
+                        <div class="info-icon">
+
+                            <i class="fa-solid fa-bullseye"></i>
+
+                        </div>
+
+                        <h3>
+                            Project Goal
+                        </h3>
+
+                        <p>
+
+                            Practice building a clean,
+                            responsive website and improve
+                            my understanding of front-end
+                            development.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <div class="info-icon">
+
+                            <i class="fa-solid fa-code"></i>
+
+                        </div>
+
+                        <h3>
+                            Technologies
+                        </h3>
+
+                        <div class="technology-list">
+
+                            <span>HTML5</span>
+
+                            <span>CSS3</span>
+
+                            <span>JavaScript</span>
+
+                            <span>Font Awesome</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <div class="info-icon">
+
+                            <i class="fa-solid fa-layer-group"></i>
+
+                        </div>
+
+                        <h3>
+                            Project Type
+                        </h3>
+
+                        <p>
+
+                            Learning Project / Practice Project
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FEATURES
+        ================================================== -->
+
+        <section class="project-section">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span class="section-label">
+                        FEATURES
+                    </span>
+
+                    <h2>
+                        What I
+                        <span>built</span>
+                    </h2>
+
+                </div>
+
+                <div class="feature-grid">
+
+                    <div class="feature-item">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Responsive Layout
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Modern Navigation
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Product Card Design
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Interactive Buttons
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            JavaScript Interaction
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Mobile-Friendly Interface
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             WHAT I LEARNED
+        ================================================== -->
+
+        <section class="project-section">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span class="section-label">
+                        LEARNING
+                    </span>
+
+                    <h2>
+                        What I
+                        <span>learned</span>
+                    </h2>
+
+                    <p>
+
+                        Skills and concepts I practiced
+                        while building this project.
+
+                    </p>
+
+                </div>
+
+
+                <div class="learning-list">
+
+
+                    <div class="learning-item">
+
+                        <strong>
+                            Responsive Web Design
+                        </strong>
+
+                        <p>
+
+                            Learned how to create layouts
+                            that work across desktop,
+                            tablet, and mobile screens.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="learning-item">
+
+                        <strong>
+                            CSS Layout
+                        </strong>
+
+                        <p>
+
+                            Practiced Grid, Flexbox,
+                            spacing, cards, and modern
+                            interface styling.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="learning-item">
+
+                        <strong>
+                            JavaScript DOM
+                        </strong>
+
+                        <p>
+
+                            Learned how JavaScript can
+                            interact with HTML elements
+                            and respond to user actions.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="learning-item">
+
+                        <strong>
+                            User Interface Design
+                        </strong>
+
+                        <p>
+
+                            Practiced creating a clean
+                            and consistent visual hierarchy.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             LINKS
+        ================================================== -->
+
+        <section class="project-section">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span class="section-label">
+                        PROJECT LINKS
+                    </span>
+
+                    <h2>
+                        Explore the
+                        <span>project</span>
+                    </h2>
+
+                </div>
+
+
+                <div class="project-links">
+
+
+                    <a href="https://github.com/" target="_blank" class="project-link primary">
+
+                        <i class="fa-brands fa-github"></i>
+
+                        GitHub
+
+                    </a>
+
+
+                    <a href="#" class="project-link secondary">
+
+                        <i class="fa-solid fa-globe"></i>
+
+                        Live Demo
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             BACK
+        ================================================== -->
+
+        <section class="back-section">
+
+            <div class="container">
+
+                <a href="../index1.html" class="project-link secondary">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Back to Projects
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#ffffff"/>
+  <rect x="70" y="70" width="1060" height="760" rx="24" fill="#7bbde8"/>
+  <text x="140" y="190" font-family="Georgia, serif" font-size="64" font-weight="bold" fill="#164b59">A Day at the Library</text>
+  <text x="140" y="285" font-family="Georgia, serif" font-size="34" fill="#164b59">Mina visits the library after school.</text>
+  <text x="140" y="345" font-family="Georgia, serif" font-size="34" fill="#164b59">She finds a quiet place near the window.</text>
+  <text x="140" y="405" font-family="Georgia, serif" font-size="34" fill="#164b59">A good book helps her imagine new places.</text>
+  <line x1="140" y1="505" x2="1060" y2="505" stroke="#008080" stroke-width="4"/>
+  <text x="140" y="590" font-family="Arial, sans-serif" font-size="28" fill="#008080">Vocabulary: quiet = calm and peaceful</text>
+  <text x="140" y="700" font-family="Arial, sans-serif" font-size="26" fill="#ee8fb3">Read slowly. Understand clearly.</text>
+</svg>

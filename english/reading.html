@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive English reading practice.">
+    <title>Reading Practice | Sem Dav</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --ink: #020202;
+            --muted: #000000;
+            --paper: #ffffff;
+            --cream: #ffffff;
+            --line: #060606;
+            --green: #008080;
+            --mint: #e8e9ea;
+            --orange: #95033b;
+            --shadow: 0 8px 16px #c7c7c7, 0 4px 12px rgba(78, 142, 162, 0.08);
+            --card-shadow: 0 4px 8px rgba(199, 199, 199, 0.954), 0 3px 8px rgba(78, 142, 162, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: var(--cream);
+            color: var(--ink);
+            font-family: "DM Sans", sans-serif;
+            line-height: 1.7;
+        }
+
+        button,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: min(1160px, 90%);
+            margin: auto;
+            padding: 25px 0;
+        }
+
+        .brand {
+            color: var(--ink);
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--green);
+        }
+
+        .back-link {
+            color: var(--muted);
+            font-size: .82rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: var(--green);
+        }
+
+        .page {
+            width: min(1160px, 90%);
+            margin: auto;
+            padding: 52px 0 80px;
+        }
+
+        .eyebrow {
+            color: var(--orange);
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2 {
+            font-family: sans-serif;
+        }
+
+        h1 {
+            max-width: 670px;
+            margin-top: 10px;
+            color: var(--green);
+            font-size: clamp(2.5rem, 6vw, 4.8rem);
+            line-height: 1.08;
+        }
+
+        .intro {
+            max-width: 610px;
+            margin-top: 17px;
+            color: var(--muted);
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(290px, .75fr);
+            gap: 25px;
+            margin-top: 45px;
+        }
+
+        .panel {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            transition: box-shadow .25s ease, transform .25s ease;
+        }
+
+        .panel:hover {
+            box-shadow: 0 22px 50px rgba(42, 65, 58, 0.17), 0 5px 14px rgba(42, 65, 58, 0.07);
+        }
+
+        .reading-panel {
+            padding: clamp(24px, 4vw, 46px);
+        }
+
+        .lesson-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 28px;
+        }
+
+        .lesson-tab {
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: transparent;
+            color: var(--muted);
+            padding: 9px 14px;
+            font-size: .78rem;
+            font-weight: 600;
+        }
+
+        .lesson-tab:hover,
+        .lesson-tab.active {
+            border-color: var(--green);
+            background: var(--green);
+            color: white;
+        }
+
+        .lesson-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--muted);
+            font-size: .75rem;
+        }
+
+        .level {
+            border-radius: 20px;
+            background: var(--mint);
+            color: var(--green);
+            padding: 3px 9px;
+            font-weight: 700;
+        }
+
+        h2 {
+            margin-top: 12px;
+            font-size: clamp(1.75rem, 4vw, 2.55rem);
+            line-height: 1.2;
+        }
+
+        .passage {
+            margin-top: 22px;
+            color: var(--ink);
+            font-family: Georgia, serif;
+            font-size: 1.08rem;
+        }
+
+        .passage p+p {
+            margin-top: 16px;
+        }
+
+        .word-help {
+            display: inline;
+            border-bottom: 2px dotted var(--orange);
+            color: var(--green);
+            cursor: help;
+        }
+
+        .word-helper {
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #f8fcff;
+            box-shadow: 0 8px 20px rgba(78, 142, 162, 0.08);
+        }
+
+        .helper-title {
+            color: var(--green);
+            font-size: .86rem;
+            font-weight: 700;
+        }
+
+        .helper-form {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .word-input {
+            min-width: 0;
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            outline: none;
+            background: white;
+            color: var(--ink);
+            font: inherit;
+            font-size: .82rem;
+        }
+
+        .word-input:focus {
+            border-color: var(--green);
+        }
+
+        .helper-button {
+            border: 0;
+            border-radius: 7px;
+            background: var(--green);
+            color: white;
+            padding: 10px 13px;
+            font-size: .78rem;
+            font-weight: 700;
+        }
+
+        .helper-button.listen {
+            background: var(--orange);
+        }
+
+        .translation-result {
+            min-height: 24px;
+            margin-top: 13px;
+            color: var(--muted);
+            font-size: .82rem;
+        }
+
+        .translation-result strong {
+            color: var(--ink);
+        }
+
+        .side-column {
+            display: grid;
+            align-content: start;
+            gap: 25px;
+        }
+
+        .timer-panel,
+        .quiz-panel {
+            padding: 26px;
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+        }
+
+        .panel-title i {
+            color: var(--orange);
+        }
+
+        .timer {
+            margin: 22px 0 17px;
+            color: var(--green);
+            font-size: 3.1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .control-btn {
+            border: 0;
+            border-radius: 7px;
+            background: var(--green);
+            color: white;
+            padding: 9px 15px;
+            font-size: .78rem;
+            font-weight: 600;
+        }
+
+        .control-btn.secondary {
+            background: var(--mint);
+            color: var(--green);
+        }
+
+        .quiz-question {
+            margin-top: 22px;
+            font-weight: 600;
+        }
+
+        .answers {
+            display: grid;
+            gap: 8px;
+            margin-top: 11px;
+        }
+
+        .answer {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            color: var(--muted);
+            font-size: .82rem;
+        }
+
+        .answer input {
+            accent-color: var(--green);
+            margin-top: 6px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 24px;
+            border: 0;
+            border-radius: 7px;
+            background: var(--orange);
+            color: white;
+            padding: 11px;
+            font-weight: 700;
+        }
+
+        .result {
+            display: none;
+            margin-top: 15px;
+            border-radius: 7px;
+            background: var(--mint);
+            color: var(--green);
+            padding: 10px;
+            font-size: .82rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .progress-wrap {
+            margin-top: 25px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: .72rem;
+        }
+
+        .progress-track {
+            height: 7px;
+            margin-top: 8px;
+            overflow: hidden;
+            border-radius: 9px;
+            background: var(--line);
+        }
+
+        .progress-bar {
+            width: 0;
+            height: 100%;
+            background: var(--orange);
+            transition: width .3s ease;
+        }
+
+        .image-library {
+            margin-top: 32px;
+        }
+
+        .library-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .library-heading h2 {
+            margin-top: 7px;
+            font-size: clamp(1.5rem, 3vw, 2.1rem);
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .image-card {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--paper);
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+            transition: transform .2s ease, border-color .2s ease;
+        }
+
+        .image-card:hover {
+            border-color: var(--orange);
+            transform: translateY(-4px);
+        }
+
+        .image-card img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 4.5;
+            object-fit: contain;
+            background: var(--mint);
+        }
+
+        .image-card figcaption {
+            padding: 12px 14px;
+            color: var(--ink);
+            font-size: .8rem;
+            font-weight: 700;
+        }
+
+        .image-card figcaption span {
+            display: block;
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: .7rem;
+            font-weight: 400;
+        }
+
+        .image-viewer {
+            position: fixed;
+            z-index: 10;
+            inset: 0;
+            display: none;
+            place-items: center;
+            padding: 25px;
+            background: rgba(23, 48, 66, .82);
+        }
+
+        .image-viewer.open {
+            display: grid;
+        }
+
+        .viewer-content {
+            position: relative;
+            width: min(800px, 100%);
+            padding: 12px;
+            border-radius: 12px;
+            background: var(--paper);
+        }
+
+        .viewer-content img {
+            display: block;
+            width: 100%;
+            max-height: 78vh;
+            object-fit: contain;
+        }
+
+        .close-viewer {
+            position: absolute;
+            top: -13px;
+            right: -13px;
+            width: 34px;
+            height: 34px;
+            border: 0;
+            border-radius: 50%;
+            background: var(--orange);
+            color: white;
+        }
+
+        @media (max-width: 800px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .side-column {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .image-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+
+            .topbar,
+            .page {
+                width: 92%;
+            }
+
+            .page {
+                padding-top: 30px;
+            }
+
+            .side-column {
+                grid-template-columns: 1fr;
+            }
+
+            .timer {
+                font-size: 2.6rem;
+            }
+
+            .library-heading {
+                align-items: start;
+                flex-direction: column;
+            }
+
+            .image-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="../page/english-learning.html"><span>&lt;</span>English<span>/&gt;</span></a>
+        <a class="back-link" href="../page/english-learning.html"><i class="fa-solid fa-arrow-left"></i> Back to
+            lessons</a>
+    </header>
+
+    <main class="page">
+        <p class="eyebrow">Reading practice</p>
+        <h1>Read with focus<br>Understand more</h1>
+        <p class="intro">Choose a short story, read at your own pace, and check your understanding with a quick quiz.
+        </p>
+
+        <div class="layout">
+            <section class="panel reading-panel" aria-labelledby="passageTitle">
+                <div class="lesson-tabs" aria-label="Choose a reading lesson">
+                    <button class="lesson-tab active" type="button" data-lesson="city">A New City</button>
+                    <button class="lesson-tab" type="button" data-lesson="garden">The Small Garden</button>
+                    <button class="lesson-tab" type="button" data-lesson="future">Learning for the Future</button>
+                </div>
+                <div class="lesson-meta"><span class="level" id="level">Beginner</span><span id="readingTime">3 min
+                        read</span></div>
+                <h2 id="passageTitle">A New City</h2>
+                <div class="passage" id="passageText"></div>
+                <div class="progress-wrap">
+                    <div class="progress-label"><span>Reading progress</span><span id="progressText">0%</span></div>
+                    <div class="progress-track">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+
+                <div class="word-helper">
+                    <p class="helper-title"><i class="fa-solid fa-language"></i> Word helper</p>
+                    <form class="helper-form" id="wordForm">
+                        <input class="word-input" id="wordInput" type="text" placeholder="Type a difficult word..."
+                            autocomplete="off">
+                        <button class="helper-button" type="submit">Translate</button>
+                        <button class="helper-button listen" id="listenWord" type="button" aria-label="Listen to word"
+                            title="Listen to word"><i class="fa-solid fa-volume-high"></i></button>
+                    </form>
+                    <p class="translation-result" id="translationResult" role="status">Enter an English word to
+                        translate and listen.</p>
+                </div>
+            </section>
+
+            <aside class="side-column">
+                <section class="panel timer-panel">
+                    <div class="panel-title"><span><i class="fa-regular fa-clock"></i> Reading timer</span><span
+                            id="timerStatus">Ready</span></div>
+                    <div class="timer" id="timer">05:00</div>
+                    <div class="timer-controls"><button class="control-btn" id="startTimer"
+                            type="button">Start</button><button class="control-btn secondary" id="resetTimer"
+                            type="button">Reset</button></div>
+                </section>
+
+                <section class="panel quiz-panel" aria-labelledby="quizTitle">
+                    <div class="panel-title"><span id="quizTitle"><i class="fa-solid fa-circle-question"></i> Quick
+                            check</span><span id="questionCount">1 / 2</span></div>
+                    <div id="quizQuestions"></div>
+                    <button class="submit-btn" id="submitQuiz" type="button">Check answers</button>
+                    <p class="result" id="quizResult" role="status"></p>
+                </section>
+            </aside>
+        </div>
+
+        <section class="image-library" aria-labelledby="imageLibraryTitle">
+            <div class="library-heading">
+                <div>
+                    <p class="eyebrow">More choices</p>
+                    <h2 id="imageLibraryTitle">Reading as images</h2>
+                </div>
+            </div>
+            <div class="image-grid" id="imageGrid"></div>
+        </section>
+    </main>
+
+    <div class="image-viewer" id="imageViewer" role="dialog" aria-modal="true" aria-label="Reading image preview">
+        <div class="viewer-content">
+            <button class="close-viewer" id="closeViewer" type="button" aria-label="Close image preview"><i
+                    class="fa-solid fa-xmark"></i></button>
+            <img id="viewerImage" alt="Selected reading text">
+        </div>
+    </div>
+
+    <script>
+        const lessons = {
+            city: {
+                title: "A New City", level: "Beginner", time: "3 min read", answer: ["b", "a"],
+                text: `<p>On Monday morning, Lina moved to a new city. The streets were busy, and every building looked different. At first, she felt <span class="word-help" title="not familiar or comfortable">unfamiliar</span> with the place.</p><p>After lunch, Lina visited a small public library. The librarian welcomed her and gave her a map. Lina found a quiet park near her home. She decided to visit the park every afternoon and slowly learn her new neighborhood.</p>`,
+                questions: ["Why did Lina feel unfamiliar at first?", "What did the librarian give Lina?"], options: [["She was tired.", "She had just moved.", "She lost her book."], ["A map", "A bicycle", "A key"]]
+            },
+            garden: {
+                title: "The Small Garden", level: "Elementary", time: "4 min read", answer: ["c", "b"],
+                text: `<p>Every morning, Dara watered the small garden behind her house. She planted tomatoes, mint, and bright yellow flowers. The garden was not large, but it gave her a peaceful place to begin the day.</p><p>One week, Dara noticed that the plants were growing slowly. She moved them closer to the sunlight and made a simple watering schedule. A month later, the garden was green and healthy. Dara learned that small, regular actions can create a big change.</p>`,
+                questions: ["What did Dara plant?", "What helped the plants grow better?"], options: [["Only trees", "Rice and corn", "Tomatoes, mint, and flowers"], ["More water at night", "Sunlight and a schedule", "A bigger house"]]
+            },
+            future: {
+                title: "Learning for the Future", level: "Intermediate", time: "5 min read", answer: ["a", "c"],
+                text: `<p>Technology changes quickly, so learning cannot stop after school. Many people now build a habit of studying a little each day. They read articles, practice new skills, and ask questions when a problem is difficult.</p><p>This habit is useful because the future does not require people to know everything. It requires them to stay curious and adapt. A learner who can find reliable information and apply it thoughtfully is prepared for many opportunities.</p>`,
+                questions: ["Why is continuous learning important?", "What quality helps learners prepare for opportunities?"], options: [["Technology changes quickly.", "School is always easy.", "People never need new skills."], ["Being silent", "Working alone", "Curiosity and adaptability"]]
+            }
+        };
+
+        const tabs = document.querySelectorAll(".lesson-tab");
+        const passageTitle = document.getElementById("passageTitle");
+        const passageText = document.getElementById("passageText");
+        const level = document.getElementById("level");
+        const readingTime = document.getElementById("readingTime");
+        const quizQuestions = document.getElementById("quizQuestions");
+        const quizResult = document.getElementById("quizResult");
+        let currentLesson = "city";
+
+        function renderLesson(key) {
+            const lesson = lessons[key];
+            currentLesson = key;
+            passageTitle.textContent = lesson.title;
+            passageText.innerHTML = lesson.text;
+            level.textContent = lesson.level;
+            readingTime.textContent = lesson.time;
+            quizResult.style.display = "none";
+            quizQuestions.innerHTML = lesson.questions.map((question, index) => `<div class="quiz-question">${index + 1}. ${question}<div class="answers">${lesson.options[index].map((option, optionIndex) => `<label class="answer"><input type="radio" name="question${index}" value="${String.fromCharCode(97 + optionIndex)}"> ${option}</label>`).join("")}</div></div>`).join("");
+            document.getElementById("questionCount").textContent = `2 questions`;
+        }
+
+        tabs.forEach((tab) => tab.addEventListener("click", () => {
+            tabs.forEach((item) => item.classList.toggle("active", item === tab));
+            renderLesson(tab.dataset.lesson);
+        }));
+
+        document.getElementById("submitQuiz").addEventListener("click", () => {
+            const answers = lessons[currentLesson].answer;
+            let score = 0;
+            answers.forEach((answer, index) => { if (document.querySelector(`input[name="question${index}"]:checked`)?.value === answer) score += 1; });
+            quizResult.textContent = `You scored ${score} / ${answers.length}. ${score === answers.length ? "Excellent understanding!" : "Read the passage once more and try again."}`;
+            quizResult.style.display = "block";
+        });
+
+        const timerElement = document.getElementById("timer");
+        const timerStatus = document.getElementById("timerStatus");
+        let secondsLeft = 300;
+        let timerId;
+        function updateTimer() { timerElement.textContent = `${String(Math.floor(secondsLeft / 60)).padStart(2, "0")}:${String(secondsLeft % 60).padStart(2, "0")}`; }
+        document.getElementById("startTimer").addEventListener("click", () => {
+            if (timerId) { clearInterval(timerId); timerId = null; timerStatus.textContent = "Paused"; document.getElementById("startTimer").textContent = "Resume"; return; }
+            timerStatus.textContent = "Running";
+            document.getElementById("startTimer").textContent = "Pause";
+            timerId = setInterval(() => { if (secondsLeft > 0) { secondsLeft -= 1; updateTimer(); } else { clearInterval(timerId); timerId = null; timerStatus.textContent = "Finished"; document.getElementById("startTimer").textContent = "Start"; } }, 1000);
+        });
+        document.getElementById("resetTimer").addEventListener("click", () => { clearInterval(timerId); timerId = null; secondsLeft = 300; updateTimer(); timerStatus.textContent = "Ready"; document.getElementById("startTimer").textContent = "Start"; });
+
+        const progressBar = document.getElementById("progressBar");
+        const progressText = document.getElementById("progressText");
+        function updateProgress() {
+            const passageStart = passageText.getBoundingClientRect().top + window.scrollY;
+            const passageHeight = passageText.offsetHeight;
+            const readingPosition = window.scrollY + window.innerHeight * 0.55;
+            const progress = Math.max(0, Math.min(100, Math.round(((readingPosition - passageStart) / passageHeight) * 100)));
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `${progress}%`;
+        }
+        window.addEventListener("scroll", updateProgress, { passive: true });
+        window.addEventListener("resize", updateProgress);
+        updateProgress();
+
+        const wordForm = document.getElementById("wordForm");
+        const wordInput = document.getElementById("wordInput");
+        const listenWord = document.getElementById("listenWord");
+        const translationResult = document.getElementById("translationResult");
+        let selectedWord = "";
+
+        function speakWord() {
+            const word = wordInput.value.trim() || selectedWord;
+            if (!word) {
+                translationResult.textContent = "Type a word first.";
+                return;
+            }
+            selectedWord = word;
+            window.speechSynthesis.cancel();
+            const speech = new SpeechSynthesisUtterance(word);
+            speech.lang = "en-US";
+            speech.rate = 0.85;
+            window.speechSynthesis.speak(speech);
+        }
+
+        wordForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const word = wordInput.value.trim();
+            if (!word) {
+                translationResult.textContent = "Type a word first.";
+                return;
+            }
+            selectedWord = word;
+            translationResult.innerHTML = "Translating...";
+            try {
+                const response = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=en|km`);
+                const data = await response.json();
+                const translation = data.responseData?.translatedText;
+                translationResult.innerHTML = translation ? `<strong>${word}</strong> = ${translation}` : "Translation not found.";
+            } catch (error) {
+                translationResult.textContent = "Translation needs an internet connection. You can still listen to the word.";
+            }
+        });
+
+        listenWord.addEventListener("click", speakWord);
+        passageText.addEventListener("dblclick", (event) => {
+            const word = window.getSelection().toString().trim().replace(/[^a-zA-Z'-]/g, "");
+            if (word) {
+                wordInput.value = word;
+                selectedWord = word;
+                speakWord();
+            }
+        });
+
+        const imageGrid = document.getElementById("imageGrid");
+        const imageViewer = document.getElementById("imageViewer");
+        const viewerImage = document.getElementById("viewerImage");
+        const sampleImages = [
+            {
+                title: "A Day at the Library",
+                subtitle: "Day one",
+                src: "images/reading-3.png"
+            },
+            {
+                title: "My Reading Story",
+                subtitle: "Day two",
+                src: "images/reading-1.jpg"
+            },
+            {
+                title: "My Reading Story",
+                subtitle: "Day three",
+                src: "images/reading-2.png"
+            },
+            {
+                title: "My Reading Story",
+                subtitle: "Day five",
+                src: "images/reading-4.png"
+            },
+            {
+                title: "My Reading Story",
+                subtitle: "Day sex",
+                src: "images/reading-5.png"
+            },
+            {
+                title: "My Reading Story",
+                subtitle: "Day seven",
+                src: "images/reading-6.png"
+            },
+        ];
+
+
+
+        function renderImageCards() {
+            imageGrid.innerHTML = sampleImages.map((image) => `<figure class="image-card" data-src="${image.src}" data-title="${image.title}"><img src="${image.src}" alt="${image.title} reading text"><figcaption>${image.title}<span>${image.subtitle}</span></figcaption></figure>`).join("");
+            imageGrid.querySelectorAll(".image-card").forEach((card) => card.addEventListener("click", () => { viewerImage.src = card.dataset.src; viewerImage.alt = card.dataset.title; imageViewer.classList.add("open"); }));
+        }
+        document.getElementById("closeViewer").addEventListener("click", () => imageViewer.classList.remove("open"));
+        imageViewer.addEventListener("click", (event) => { if (event.target === imageViewer) imageViewer.classList.remove("open"); });
+        document.addEventListener("keydown", (event) => { if (event.key === "Escape") imageViewer.classList.remove("open"); });
+        renderImageCards();
+        renderLesson(currentLesson);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive English vocabulary practice.">
+    <title>Vocabulary Practice | Sem Dav</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --teal: #008080;
+            --blue: #000000;
+            --light-blue: #e8e9ea;
+            --pink: #95033b;
+            --ink: #020202;
+            --muted: #000000;
+            --line: #060606;
+            --white: #ffffff;
+            --shadow: 0 8px 16px #c7c7c7, 0 4px 12px rgba(222, 222, 222, 0.945);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--white);
+            color: var(--ink);
+            font-family: sans-serif;
+            line-height: 1.6;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: min(1100px, 92%);
+            margin: auto;
+            padding: 24px 0;
+        }
+
+        .brand,
+        .back-link {
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .brand span {
+            color: var(--teal);
+        }
+
+        .back-link {
+            color: var(--muted);
+            font-size: .82rem;
+        }
+
+        .back-link:hover {
+            color: var(--teal);
+        }
+
+        .page {
+            width: min(1100px, 92%);
+            margin: auto;
+            padding: 55px 0 80px;
+        }
+
+        .eyebrow {
+            color: var(--pink);
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2 {
+            font-family: sans-serif;
+        }
+
+        h1 {
+            margin-top: 10px;
+            color: var(--teal);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.08;
+        }
+
+        .intro {
+            max-width: 600px;
+            margin-top: 15px;
+            color: var(--muted);
+        }
+
+        .quiz-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 22px;
+            padding: 12px 17px;
+            border-radius: 7px;
+            background: var(--pink);
+            color: white;
+            font-size: .85rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background .2s, transform .2s;
+        }
+
+        .quiz-cta:hover {
+            background: var(--teal);
+            transform: translateY(-2px);
+        }
+
+        .tools {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 38px;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+        }
+
+        .search-box i {
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            color: var(--muted);
+            transform: translateY(-50%);
+        }
+
+        .search {
+            width: 100%;
+            padding: 12px 14px 12px 40px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            outline: none;
+            color: var(--ink);
+        }
+
+        .search:focus {
+            border-color: var(--teal);
+        }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+        }
+
+        .filter {
+            min-width: 190px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: white;
+            color: var(--ink);
+            padding: 10px 14px;
+            font-size: .78rem;
+            font-weight: 700;
+        }
+
+        .filter:focus {
+            border-color: var(--teal);
+            outline: 2px solid rgba(0, 128, 128, .15);
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .word-card {
+            position: relative;
+            padding: 22px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: white;
+            box-shadow: var(--shadow);
+            transition: transform .2s, border-color .2s;
+        }
+
+        .word-card:hover {
+            border-color: var(--light-blue);
+            transform: translateY(-4px);
+        }
+
+        .word-card.hidden {
+            display: none;
+        }
+
+        .category {
+            color: var(--pink);
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .word {
+            margin-top: 8px;
+            color: var(--teal);
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .meaning {
+            margin-top: 3px;
+            color: var(--blue);
+            font-size: .95rem;
+            font-weight: 600;
+        }
+
+        .example {
+            margin-top: 13px;
+            color: var(--muted);
+            font-family: sans-serif;
+            font-size: .87rem;
+            font-style: italic;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .speak,
+        .favorite {
+            border: 0;
+            border-radius: 6px;
+            padding: 8px 11px;
+            font-size: .75rem;
+            font-weight: 700;
+        }
+
+        .speak {
+            background: var(--teal);
+            color: white;
+        }
+
+        .favorite {
+            background: var(--light-blue);
+            color: var(--pink);
+        }
+
+        .favorite.active {
+            background: var(--pink);
+            color: white;
+        }
+
+        .empty {
+            display: none;
+            margin-top: 25px;
+            padding: 30px;
+            border: 1px dashed var(--line);
+            color: var(--muted);
+            text-align: center;
+        }
+
+        @media (max-width: 760px) {
+            .tools {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .search-box,
+            .filter {
+                width: 100%;
+            }
+
+            .word-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .word-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar,
+            .page {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="../page/english-learning.html"><span>&lt;</span>English<span>/&gt;</span></a>
+        <a class="back-link" href="../page/english-learning.html"><i class="fa-solid fa-arrow-left"></i> Back to
+            lessons</a>
+    </header>
+
+    <main class="page">
+        <p class="eyebrow">Build your word bank</p>
+        <h1>Learn words.<br>Use them well.</h1>
+        <p class="intro">Search new vocabulary, learn the Khmer meaning, listen to pronunciation, and test what you
+            remember.</p>
+        <a class="quiz-cta" href="quiz.html"><i class="fa-solid fa-pen-to-square"></i> Start vocabulary quiz</a>
+
+        <div class="tools">
+            <label class="search-box" aria-label="Search vocabulary"><i class="fa-solid fa-magnifying-glass"></i><input
+                    class="search" id="wordSearch" type="search" placeholder="Search a word..."></label>
+            <div class="filters">
+                <label for="categoryFilter" class="sr-only">Choose vocabulary category</label>
+                <select class="filter" id="categoryFilter" aria-label="Vocabulary categories">
+                    <option value="all">All categories</option>
+                    <option value="daily-life">Daily Life</option>
+                    <option value="family">Family</option>
+                    <option value="school">School</option>
+                    <option value="food-drinks">Food &amp; Drinks</option>
+                    <option value="places">Places</option>
+                    <option value="weather">Weather</option>
+                    <option value="feelings">Feelings</option>
+                    <option value="house-home">House &amp; Home</option>
+                    <option value="body-parts">Body Parts</option>
+                    <option value="clothes">Clothes</option>
+                    <option value="colors">Colors</option>
+                    <option value="numbers">Numbers</option>
+                    <option value="time-date">Time &amp; Date</option>
+                    <option value="animals">Animals</option>
+                    <option value="places-town">Places in Town</option>
+                    <option value="transportation">Transportation</option>
+                    <option value="hobbies">Hobbies</option>
+                    <option value="sports">Sports</option>
+                    <option value="jobs">Jobs</option>
+                    <option value="travel">Travel</option>
+                    <option value="nature">Nature</option>
+                    <option value="health">Health</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="technology">Technology</option>
+                </select>
+            </div>
+        </div>
+
+        <section class="word-grid" id="wordGrid" aria-live="polite">
+            <article class="word-card" data-category="daily-life" data-word="morning">
+                <span class="category">Daily Life</span>
+                <h2 class="word">Morning</h2>
+                <p class="meaning">ពេលព្រឹក</p>
+                <p class="example">I go for a walk every morning.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Morning"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="daily-life" data-word="wake up"><span class="category">Daily
+                    Life</span>
+                <h2 class="word">Wake Up</h2>
+                <p class="meaning">ភ្ញាក់ពីគេង</p>
+                <p class="example">I wake up at six o'clock.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Wake up"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="daily-life" data-word="get up"><span class="category">Daily
+                    Life</span>
+                <h2 class="word">Get Up</h2>
+                <p class="meaning">ក្រោកពីគេង</p>
+                <p class="example">I get up and make my bed.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Get up"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="daily-life" data-word="brush teeth"><span class="category">Daily
+                    Life</span>
+                <h2 class="word">Brush Teeth</h2>
+                <p class="meaning">ដុសធ្មេញ</p>
+                <p class="example">Remember to brush your teeth twice a day.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Brush teeth"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="daily-life" data-word="take a shower"><span class="category">Daily
+                    Life</span>
+                <h2 class="word">Take a Shower</h2>
+                <p class="meaning">ងូតទឹក</p>
+                <p class="example">I take a shower before breakfast.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Take a shower"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="daily-life" data-word="get dressed"><span class="category">Daily
+                    Life</span>
+                <h2 class="word">Get Dressed</h2>
+                <p class="meaning">ស្លៀកពាក់</p>
+                <p class="example">She gets dressed for school.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Get dressed"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="daily-life" data-word="make the bed"><span class="category">Daily
+                    Life</span>
+                <h2 class="word">Make the Bed</h2>
+                <p class="meaning">រៀបចំគ្រែ</p>
+                <p class="example">I make the bed every morning.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Make the bed"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="daily-life" data-word="go to work"><span class="category">Daily
+                    Life</span>
+                <h2 class="word">Go to Work</h2>
+                <p class="meaning">ទៅធ្វើការ</p>
+                <p class="example">My parents go to work at eight.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Go to work"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="daily-life" data-word="go to school"><span class="category">Daily
+                    Life</span>
+                <h2 class="word">Go to School</h2>
+                <p class="meaning">ទៅសាលារៀន</p>
+                <p class="example">Children go to school on weekdays.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Go to school"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="daily-life" data-word="study"><span class="category">Daily
+                    Life</span>
+                <h2 class="word">Study</h2>
+                <p class="meaning">សិក្សា</p>
+                <p class="example">I study English every evening.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Study"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="daily-life" data-word="work"><span class="category">Daily
+                    Life</span>
+                <h2 class="word">Work</h2>
+                <p class="meaning">ធ្វើការ</p>
+                <p class="example">She works in an office.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Work"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="daily-life" data-word="clean"><span class="category">Daily
+                    Life</span>
+                <h2 class="word">Clean</h2>
+                <p class="meaning">សម្អាត</p>
+                <p class="example">We clean the house on Saturday.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Clean"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="daily-life" data-word="cook"><span class="category">Daily
+                    Life</span>
+                <h2 class="word">Cook</h2>
+                <p class="meaning">ចម្អិនម្ហូប</p>
+                <p class="example">I cook dinner with my family.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Cook"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="daily-life" data-word="eat"><span class="category">Daily
+                    Life</span>
+                <h2 class="word">Eat</h2>
+                <p class="meaning">ញ៉ាំ</p>
+                <p class="example">We eat together at home.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Eat"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="daily-life" data-word="rest"><span class="category">Daily
+                    Life</span>
+                <h2 class="word">Rest</h2>
+                <p class="meaning">សម្រាក</p>
+                <p class="example">I rest after a long day.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Rest"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="daily-life" data-word="relax"><span class="category">Daily
+                    Life</span>
+                <h2 class="word">Relax</h2>
+                <p class="meaning">សម្រាកអារម្មណ៍</p>
+                <p class="example">Music helps me relax.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Relax"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="daily-life" data-word="exercise"><span class="category">Daily
+                    Life</span>
+                <h2 class="word">Exercise</h2>
+                <p class="meaning">ហាត់ប្រាណ</p>
+                <p class="example">He exercises in the park.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Exercise"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="daily-life" data-word="sleep"><span class="category">Daily
+                    Life</span>
+                <h2 class="word">Sleep</h2>
+                <p class="meaning">គេង</p>
+                <p class="example">I sleep for eight hours.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Sleep"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="daily-life" data-word="routine"><span class="category">Daily
+                    Life</span>
+                <h2 class="word">Routine</h2>
+                <p class="meaning">ទម្លាប់ប្រចាំថ្ងៃ</p>
+                <p class="example">My daily routine starts early.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Routine"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="family" data-word="mother">
+                <span class="category">Family</span>
+                <h2 class="word">Mother</h2>
+                <p class="meaning">ម្តាយ</p>
+                <p class="example">My mother cooks dinner for us.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Mother"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="family" data-word="father"><span class="category">Family</span>
+                <h2 class="word">Father</h2>
+                <p class="meaning">ឪពុក</p>
+                <p class="example">My father goes to work early.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Father"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="family" data-word="parent"><span class="category">Family</span>
+                <h2 class="word">Parent</h2>
+                <p class="meaning">ឪពុកម្តាយ</p>
+                <p class="example">A parent takes care of a child.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Parent"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="family" data-word="son"><span class="category">Family</span>
+                <h2 class="word">Son</h2>
+                <p class="meaning">កូនប្រុស</p>
+                <p class="example">Their son is a good student.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Son"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="family" data-word="daughter"><span class="category">Family</span>
+                <h2 class="word">Daughter</h2>
+                <p class="meaning">កូនស្រី</p>
+                <p class="example">Her daughter likes drawing.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Daughter"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="family" data-word="brother"><span class="category">Family</span>
+                <h2 class="word">Brother</h2>
+                <p class="meaning">បងប្រុស / ប្អូនប្រុស</p>
+                <p class="example">My brother plays football.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Brother"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="family" data-word="sister"><span class="category">Family</span>
+                <h2 class="word">Sister</h2>
+                <p class="meaning">បងស្រី / ប្អូនស្រី</p>
+                <p class="example">My sister is reading a book.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Sister"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="family" data-word="grandfather"><span
+                    class="category">Family</span>
+                <h2 class="word">Grandfather</h2>
+                <p class="meaning">ជីតា</p>
+                <p class="example">My grandfather tells interesting stories.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Grandfather"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="family" data-word="grandmother"><span
+                    class="category">Family</span>
+                <h2 class="word">Grandmother</h2>
+                <p class="meaning">ជីដូន</p>
+                <p class="example">My grandmother makes delicious food.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Grandmother"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="family" data-word="grandparents"><span
+                    class="category">Family</span>
+                <h2 class="word">Grandparents</h2>
+                <p class="meaning">ជីដូនជីតា</p>
+                <p class="example">We visit our grandparents on Sunday.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Grandparents"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="family" data-word="uncle"><span class="category">Family</span>
+                <h2 class="word">Uncle</h2>
+                <p class="meaning">ពូ / មា</p>
+                <p class="example">My uncle lives in the city.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Uncle"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="family" data-word="aunt"><span class="category">Family</span>
+                <h2 class="word">Aunt</h2>
+                <p class="meaning">មីង / មា</p>
+                <p class="example">My aunt sends me a birthday gift.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Aunt"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="family" data-word="cousin"><span class="category">Family</span>
+                <h2 class="word">Cousin</h2>
+                <p class="meaning">បងប្អូនជីដូនមួយ</p>
+                <p class="example">I play games with my cousin.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Cousin"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="family" data-word="husband"><span class="category">Family</span>
+                <h2 class="word">Husband</h2>
+                <p class="meaning">ប្តី</p>
+                <p class="example">Her husband is a kind person.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Husband"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="family" data-word="wife"><span class="category">Family</span>
+                <h2 class="word">Wife</h2>
+                <p class="meaning">ប្រពន្ធ</p>
+                <p class="example">His wife works at a school.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Wife"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="family" data-word="child"><span class="category">Family</span>
+                <h2 class="word">Child</h2>
+                <p class="meaning">កុមារ / កូន</p>
+                <p class="example">Every child needs love and care.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Child"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="family" data-word="baby"><span class="category">Family</span>
+                <h2 class="word">Baby</h2>
+                <p class="meaning">ទារក</p>
+                <p class="example">The baby is sleeping peacefully.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Baby"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="family" data-word="relative"><span class="category">Family</span>
+                <h2 class="word">Relative</h2>
+                <p class="meaning">សាច់ញាតិ</p>
+                <p class="example">Many relatives came to the celebration.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Relative"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="family" data-word="family member"><span
+                    class="category">Family</span>
+                <h2 class="word">Family Member</h2>
+                <p class="meaning">សមាជិកគ្រួសារ</p>
+                <p class="example">Each family member helps at home.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Family member"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="school" data-word="lesson">
+                <span class="category">School</span>
+                <h2 class="word">Lesson</h2>
+                <p class="meaning">មេរៀន</p>
+                <p class="example">Today’s lesson is about vocabulary.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Lesson"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="food-drinks" data-word="breakfast">
+                <span class="category">Food &amp; Drinks</span>
+                <h2 class="word">Breakfast</h2>
+                <p class="meaning">អាហារពេលព្រឹក</p>
+                <p class="example">I eat breakfast before school.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Breakfast"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="food-drinks" data-word="rice"><span class="category">Food &amp;
+                    Drinks</span>
+                <h2 class="word">Rice</h2>
+                <p class="meaning">បាយ / អង្ករ</p>
+                <p class="example">Rice is a common food in Cambodia.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Rice"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="food-drinks" data-word="bread"><span class="category">Food &amp;
+                    Drinks</span>
+                <h2 class="word">Bread</h2>
+                <p class="meaning">នំប៉័ង</p>
+                <p class="example">She eats bread with cheese.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Bread"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="food-drinks" data-word="noodles"><span class="category">Food &amp;
+                    Drinks</span>
+                <h2 class="word">Noodles</h2>
+                <p class="meaning">មី</p>
+                <p class="example">We had noodles for lunch.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Noodles"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="food-drinks" data-word="meat"><span class="category">Food &amp;
+                    Drinks</span>
+                <h2 class="word">Meat</h2>
+                <p class="meaning">សាច់</p>
+                <p class="example">This dish has fresh meat.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Meat"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="food-drinks" data-word="fish"><span class="category">Food &amp;
+                    Drinks</span>
+                <h2 class="word">Fish</h2>
+                <p class="meaning">ត្រី</p>
+                <p class="example">My family likes grilled fish.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Fish"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="food-drinks" data-word="vegetable"><span class="category">Food
+                    &amp; Drinks</span>
+                <h2 class="word">Vegetable</h2>
+                <p class="meaning">បន្លែ</p>
+                <p class="example">Vegetables are good for your health.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Vegetable"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="food-drinks" data-word="fruit"><span class="category">Food &amp;
+                    Drinks</span>
+                <h2 class="word">Fruit</h2>
+                <p class="meaning">ផ្លែឈើ</p>
+                <p class="example">Fruit is a healthy snack.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Fruit"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="food-drinks" data-word="apple"><span class="category">Food &amp;
+                    Drinks</span>
+                <h2 class="word">Apple</h2>
+                <p class="meaning">ផ្លែប៉ោម</p>
+                <p class="example">He eats an apple every day.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Apple"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="food-drinks" data-word="banana"><span class="category">Food &amp;
+                    Drinks</span>
+                <h2 class="word">Banana</h2>
+                <p class="meaning">ចេក</p>
+                <p class="example">The banana is ripe and sweet.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Banana"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="food-drinks" data-word="water"><span class="category">Food &amp;
+                    Drinks</span>
+                <h2 class="word">Water</h2>
+                <p class="meaning">ទឹក</p>
+                <p class="example">Drink plenty of water every day.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Water"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="food-drinks" data-word="juice"><span class="category">Food &amp;
+                    Drinks</span>
+                <h2 class="word">Juice</h2>
+                <p class="meaning">ទឹកផ្លែឈើ</p>
+                <p class="example">She drinks orange juice in the morning.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Juice"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="food-drinks" data-word="coffee"><span class="category">Food &amp;
+                    Drinks</span>
+                <h2 class="word">Coffee</h2>
+                <p class="meaning">កាហ្វេ</p>
+                <p class="example">My father drinks coffee every morning.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Coffee"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="food-drinks" data-word="tea"><span class="category">Food &amp;
+                    Drinks</span>
+                <h2 class="word">Tea</h2>
+                <p class="meaning">តែ</p>
+                <p class="example">Would you like a cup of tea?</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Tea"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="food-drinks" data-word="sweet"><span class="category">Food &amp;
+                    Drinks</span>
+                <h2 class="word">Sweet</h2>
+                <p class="meaning">ផ្អែម</p>
+                <p class="example">This mango is very sweet.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Sweet"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="food-drinks" data-word="spicy"><span class="category">Food &amp;
+                    Drinks</span>
+                <h2 class="word">Spicy</h2>
+                <p class="meaning">ហឹរ</p>
+                <p class="example">I like spicy food.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Spicy"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="food-drinks" data-word="delicious"><span class="category">Food
+                    &amp; Drinks</span>
+                <h2 class="word">Delicious</h2>
+                <p class="meaning">ឆ្ងាញ់</p>
+                <p class="example">The soup is delicious.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Delicious"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="food-drinks" data-word="lunch"><span class="category">Food &amp;
+                    Drinks</span>
+                <h2 class="word">Lunch</h2>
+                <p class="meaning">អាហារថ្ងៃត្រង់</p>
+                <p class="example">We have lunch at twelve o'clock.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Lunch"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="food-drinks" data-word="dinner"><span class="category">Food &amp;
+                    Drinks</span>
+                <h2 class="word">Dinner</h2>
+                <p class="meaning">អាហារពេលល្ងាច</p>
+                <p class="example">Our family eats dinner together.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Dinner"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="places" data-word="village">
+                <span class="category">Places</span>
+                <h2 class="word">Village</h2>
+                <p class="meaning">ភូមិ</p>
+                <p class="example">My grandparents live in a small village.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Village"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="places" data-word="city"><span class="category">Places</span>
+                <h2 class="word">City</h2>
+                <p class="meaning">ទីក្រុង</p>
+                <p class="example">The city is busy during the day.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="City"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="places" data-word="country"><span class="category">Places</span>
+                <h2 class="word">Country</h2>
+                <p class="meaning">ប្រទេស</p>
+                <p class="example">Cambodia is a beautiful country.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Country"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="places" data-word="town"><span class="category">Places</span>
+                <h2 class="word">Town</h2>
+                <p class="meaning">ទីប្រជុំជន</p>
+                <p class="example">There is a small market in our town.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Town"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="places" data-word="beach"><span class="category">Places</span>
+                <h2 class="word">Beach</h2>
+                <p class="meaning">ឆ្នេរ</p>
+                <p class="example">We walked along the beach.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Beach"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="places" data-word="mountain"><span class="category">Places</span>
+                <h2 class="word">Mountain</h2>
+                <p class="meaning">ភ្នំ</p>
+                <p class="example">The mountain is covered with trees.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Mountain"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="places" data-word="island"><span class="category">Places</span>
+                <h2 class="word">Island</h2>
+                <p class="meaning">កោះ</p>
+                <p class="example">They visited a beautiful island.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Island"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="places" data-word="river"><span class="category">Places</span>
+                <h2 class="word">River</h2>
+                <p class="meaning">ទន្លេ</p>
+                <p class="example">The river flows through the village.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="River"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="places" data-word="park"><span class="category">Places</span>
+                <h2 class="word">Park</h2>
+                <p class="meaning">សួនច្បារ</p>
+                <p class="example">Children play in the park.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Park"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="places" data-word="library"><span class="category">Places</span>
+                <h2 class="word">Library</h2>
+                <p class="meaning">បណ្ណាល័យ</p>
+                <p class="example">I borrow books from the library.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Library"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="places" data-word="museum"><span class="category">Places</span>
+                <h2 class="word">Museum</h2>
+                <p class="meaning">សារមន្ទីរ</p>
+                <p class="example">The museum has many old objects.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Museum"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="places" data-word="hotel"><span class="category">Places</span>
+                <h2 class="word">Hotel</h2>
+                <p class="meaning">សណ្ឋាគារ</p>
+                <p class="example">We stayed at a comfortable hotel.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Hotel"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="places" data-word="airport"><span class="category">Places</span>
+                <h2 class="word">Airport</h2>
+                <p class="meaning">អាកាសយានដ្ឋាន</p>
+                <p class="example">We arrived at the airport early.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Airport"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="places" data-word="station"><span class="category">Places</span>
+                <h2 class="word">Station</h2>
+                <p class="meaning">ស្ថានីយ</p>
+                <p class="example">The train leaves from this station.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Station"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="places" data-word="temple"><span class="category">Places</span>
+                <h2 class="word">Temple</h2>
+                <p class="meaning">ប្រាសាទ / វត្ត</p>
+                <p class="example">Many visitors come to the temple.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Temple"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="places" data-word="school"><span class="category">Places</span>
+                <h2 class="word">School</h2>
+                <p class="meaning">សាលារៀន</p>
+                <p class="example">The school is near my home.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="School"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="places" data-word="home"><span class="category">Places</span>
+                <h2 class="word">Home</h2>
+                <p class="meaning">ផ្ទះ / លំនៅដ្ឋាន</p>
+                <p class="example">I feel happy when I am at home.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Home"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="places" data-word="office"><span class="category">Places</span>
+                <h2 class="word">Office</h2>
+                <p class="meaning">ការិយាល័យ</p>
+                <p class="example">My mother works in an office.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Office"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="places" data-word="restaurant"><span
+                    class="category">Places</span>
+                <h2 class="word">Restaurant</h2>
+                <p class="meaning">ភោជនីយដ្ឋាន</p>
+                <p class="example">This restaurant serves delicious food.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Restaurant"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="weather" data-word="sunny">
+                <span class="category">Weather</span>
+                <h2 class="word">Sunny</h2>
+                <p class="meaning">មានពន្លឺថ្ងៃ</p>
+                <p class="example">It is sunny today.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Sunny"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="weather" data-word="cloudy"><span class="category">Weather</span>
+                <h2 class="word">Cloudy</h2>
+                <p class="meaning">មានពពក</p>
+                <p class="example">The sky is cloudy this morning.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Cloudy"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="weather" data-word="rainy"><span class="category">Weather</span>
+                <h2 class="word">Rainy</h2>
+                <p class="meaning">មានភ្លៀង</p>
+                <p class="example">It is rainy, so take an umbrella.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Rainy"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="weather" data-word="windy"><span class="category">Weather</span>
+                <h2 class="word">Windy</h2>
+                <p class="meaning">មានខ្យល់</p>
+                <p class="example">It is windy near the beach.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Windy"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="weather" data-word="stormy"><span class="category">Weather</span>
+                <h2 class="word">Stormy</h2>
+                <p class="meaning">មានព្យុះ</p>
+                <p class="example">The weather is stormy tonight.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Stormy"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="weather" data-word="foggy"><span class="category">Weather</span>
+                <h2 class="word">Foggy</h2>
+                <p class="meaning">មានអ័ព្ទ</p>
+                <p class="example">The road is foggy in the early morning.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Foggy"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="weather" data-word="hot"><span class="category">Weather</span>
+                <h2 class="word">Hot</h2>
+                <p class="meaning">ក្តៅ</p>
+                <p class="example">It is very hot in the afternoon.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Hot"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="weather" data-word="cold"><span class="category">Weather</span>
+                <h2 class="word">Cold</h2>
+                <p class="meaning">ត្រជាក់</p>
+                <p class="example">The morning air is cold.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Cold"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="weather" data-word="temperature"><span
+                    class="category">Weather</span>
+                <h2 class="word">Temperature</h2>
+                <p class="meaning">សីតុណ្ហភាព</p>
+                <p class="example">The temperature is twenty-five degrees.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Temperature"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="weather" data-word="forecast"><span
+                    class="category">Weather</span>
+                <h2 class="word">Forecast</h2>
+                <p class="meaning">ការព្យាករណ៍អាកាសធាតុ</p>
+                <p class="example">The weather forecast says it will rain.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Forecast"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="weather" data-word="umbrella"><span
+                    class="category">Weather</span>
+                <h2 class="word">Umbrella</h2>
+                <p class="meaning">ឆ័ត្រ</p>
+                <p class="example">Bring an umbrella when it rains.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Umbrella"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="weather" data-word="rainbow"><span class="category">Weather</span>
+                <h2 class="word">Rainbow</h2>
+                <p class="meaning">ឥន្ទធនូ</p>
+                <p class="example">We saw a rainbow after the rain.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Rainbow"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="feelings" data-word="confident">
+                <span class="category">Feelings</span>
+                <h2 class="word">Confident</h2>
+                <p class="meaning">មានទំនុកចិត្ត</p>
+                <p class="example">She feels confident when she speaks English.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Confident"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="feelings" data-word="happy"><span class="category">Feelings</span>
+                <h2 class="word">Happy</h2>
+                <p class="meaning">សប្បាយរីករាយ</p>
+                <p class="example">I feel happy when I see my friends.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Happy"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="feelings" data-word="sad"><span class="category">Feelings</span>
+                <h2 class="word">Sad</h2>
+                <p class="meaning">សោកសៅ</p>
+                <p class="example">She feels sad when she misses home.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Sad"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="feelings" data-word="excited"><span
+                    class="category">Feelings</span>
+                <h2 class="word">Excited</h2>
+                <p class="meaning">រំភើប</p>
+                <p class="example">The children are excited about the trip.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Excited"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="feelings" data-word="angry"><span class="category">Feelings</span>
+                <h2 class="word">Angry</h2>
+                <p class="meaning">ខឹង</p>
+                <p class="example">He is angry because the bus is late.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Angry"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="feelings" data-word="worried"><span
+                    class="category">Feelings</span>
+                <h2 class="word">Worried</h2>
+                <p class="meaning">ព្រួយបារម្ភ</p>
+                <p class="example">I am worried about my exam.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Worried"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="feelings" data-word="afraid"><span
+                    class="category">Feelings</span>
+                <h2 class="word">Afraid</h2>
+                <p class="meaning">ភ័យខ្លាច</p>
+                <p class="example">The little boy is afraid of the dark.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Afraid"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="feelings" data-word="tired"><span class="category">Feelings</span>
+                <h2 class="word">Tired</h2>
+                <p class="meaning">ហត់នឿយ</p>
+                <p class="example">I feel tired after a long day.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Tired"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="feelings" data-word="bored"><span class="category">Feelings</span>
+                <h2 class="word">Bored</h2>
+                <p class="meaning">ធុញទ្រាន់</p>
+                <p class="example">He feels bored when there is nothing to do.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Bored"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="feelings" data-word="surprised"><span
+                    class="category">Feelings</span>
+                <h2 class="word">Surprised</h2>
+                <p class="meaning">ភ្ញាក់ផ្អើល</p>
+                <p class="example">She was surprised by the birthday gift.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Surprised"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="feelings" data-word="proud"><span class="category">Feelings</span>
+                <h2 class="word">Proud</h2>
+                <p class="meaning">មានមោទកភាព</p>
+                <p class="example">Her parents are proud of her.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Proud"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="feelings" data-word="calm"><span class="category">Feelings</span>
+                <h2 class="word">Calm</h2>
+                <p class="meaning">ស្ងប់ស្ងាត់</p>
+                <p class="example">Take a deep breath and stay calm.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Calm"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="feelings" data-word="relaxed"><span
+                    class="category">Feelings</span>
+                <h2 class="word">Relaxed</h2>
+                <p class="meaning">ធូរស្រាល</p>
+                <p class="example">I feel relaxed after listening to music.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Relaxed"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="feelings" data-word="lonely"><span
+                    class="category">Feelings</span>
+                <h2 class="word">Lonely</h2>
+                <p class="meaning">ឯកា</p>
+                <p class="example">He feels lonely in a new place.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Lonely"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="feelings" data-word="confused"><span
+                    class="category">Feelings</span>
+                <h2 class="word">Confused</h2>
+                <p class="meaning">ច្រឡំ</p>
+                <p class="example">I feel confused by this difficult question.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Confused"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="feelings" data-word="grateful"><span
+                    class="category">Feelings</span>
+                <h2 class="word">Grateful</h2>
+                <p class="meaning">ដឹងគុណ</p>
+                <p class="example">I am grateful for your help.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Grateful"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="feelings" data-word="nervous"><span
+                    class="category">Feelings</span>
+                <h2 class="word">Nervous</h2>
+                <p class="meaning">ភ័យ / អន្ទះសារ</p>
+                <p class="example">She feels nervous before speaking.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Nervous"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="feelings" data-word="hopeful"><span
+                    class="category">Feelings</span>
+                <h2 class="word">Hopeful</h2>
+                <p class="meaning">មានសង្ឃឹម</p>
+                <p class="example">We are hopeful about the future.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Hopeful"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="house-home" data-word="bedroom">
+                <span class="category">House &amp; Home</span>
+                <h2 class="word">Bedroom</h2>
+                <p class="meaning">បន្ទប់គេង</p>
+                <p class="example">My bedroom is next to the kitchen.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Bedroom"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="house-home" data-word="house"><span class="category">House &amp;
+                    Home</span>
+                <h2 class="word">House</h2>
+                <p class="meaning">ផ្ទះ</p>
+                <p class="example">Their house has a small garden.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="House"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="house-home" data-word="kitchen"><span class="category">House &amp;
+                    Home</span>
+                <h2 class="word">Kitchen</h2>
+                <p class="meaning">ផ្ទះបាយ</p>
+                <p class="example">My mother is cooking in the kitchen.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Kitchen"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="house-home" data-word="bathroom"><span class="category">House
+                    &amp; Home</span>
+                <h2 class="word">Bathroom</h2>
+                <p class="meaning">បន្ទប់ទឹក</p>
+                <p class="example">The bathroom is next to the bedroom.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Bathroom"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="house-home" data-word="living room"><span class="category">House
+                    &amp; Home</span>
+                <h2 class="word">Living Room</h2>
+                <p class="meaning">បន្ទប់ទទួលភ្ញៀវ</p>
+                <p class="example">We watch television in the living room.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Living room"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="house-home" data-word="dining room"><span class="category">House
+                    &amp; Home</span>
+                <h2 class="word">Dining Room</h2>
+                <p class="meaning">បន្ទប់បរិភោគអាហារ</p>
+                <p class="example">The family eats in the dining room.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Dining room"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="house-home" data-word="garden"><span class="category">House &amp;
+                    Home</span>
+                <h2 class="word">Garden</h2>
+                <p class="meaning">សួនច្បារ</p>
+                <p class="example">We grow flowers in the garden.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Garden"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="house-home" data-word="door"><span class="category">House &amp;
+                    Home</span>
+                <h2 class="word">Door</h2>
+                <p class="meaning">ទ្វារ</p>
+                <p class="example">Please close the door.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Door"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="house-home" data-word="window"><span class="category">House &amp;
+                    Home</span>
+                <h2 class="word">Window</h2>
+                <p class="meaning">បង្អួច</p>
+                <p class="example">Open the window for fresh air.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Window"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="house-home" data-word="wall"><span class="category">House &amp;
+                    Home</span>
+                <h2 class="word">Wall</h2>
+                <p class="meaning">ជញ្ជាំង</p>
+                <p class="example">There is a picture on the wall.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Wall"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="house-home" data-word="floor"><span class="category">House &amp;
+                    Home</span>
+                <h2 class="word">Floor</h2>
+                <p class="meaning">ជាន់ / កម្រាល</p>
+                <p class="example">The floor is clean.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Floor"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="house-home" data-word="roof"><span class="category">House &amp;
+                    Home</span>
+                <h2 class="word">Roof</h2>
+                <p class="meaning">ដំបូល</p>
+                <p class="example">The roof protects the house from rain.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Roof"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="house-home" data-word="table"><span class="category">House &amp;
+                    Home</span>
+                <h2 class="word">Table</h2>
+                <p class="meaning">តុ</p>
+                <p class="example">The books are on the table.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Table"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="house-home" data-word="chair"><span class="category">House &amp;
+                    Home</span>
+                <h2 class="word">Chair</h2>
+                <p class="meaning">កៅអី</p>
+                <p class="example">Please sit on the chair.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Chair"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="house-home" data-word="sofa"><span class="category">House &amp;
+                    Home</span>
+                <h2 class="word">Sofa</h2>
+                <p class="meaning">សាឡុង</p>
+                <p class="example">The sofa is comfortable.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Sofa"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="house-home" data-word="bed"><span class="category">House &amp;
+                    Home</span>
+                <h2 class="word">Bed</h2>
+                <p class="meaning">គ្រែ</p>
+                <p class="example">The baby is sleeping on the bed.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Bed"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="house-home" data-word="lamp"><span class="category">House &amp;
+                    Home</span>
+                <h2 class="word">Lamp</h2>
+                <p class="meaning">ចង្កៀង</p>
+                <p class="example">Turn on the lamp, please.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Lamp"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="house-home" data-word="clean the house"><span
+                    class="category">House &amp; Home</span>
+                <h2 class="word">Clean the House</h2>
+                <p class="meaning">សម្អាតផ្ទះ</p>
+                <p class="example">We clean the house every weekend.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Clean the house"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="house-home" data-word="live"><span class="category">House &amp;
+                    Home</span>
+                <h2 class="word">Live</h2>
+                <p class="meaning">រស់នៅ</p>
+                <p class="example">I live with my family.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Live"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="body-parts" data-word="shoulder">
+                <span class="category">Body Parts</span>
+                <h2 class="word">Shoulder</h2>
+                <p class="meaning">ស្មា</p>
+                <p class="example">He carried the bag on his shoulder.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Shoulder"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="body-parts" data-word="head"><span class="category">Body
+                    Parts</span>
+                <h2 class="word">Head</h2>
+                <p class="meaning">ក្បាល</p>
+                <p class="example">He wears a hat on his head.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Head"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="body-parts" data-word="face"><span class="category">Body
+                    Parts</span>
+                <h2 class="word">Face</h2>
+                <p class="meaning">មុខ</p>
+                <p class="example">Wash your face every morning.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Face"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="body-parts" data-word="eye"><span class="category">Body
+                    Parts</span>
+                <h2 class="word">Eye</h2>
+                <p class="meaning">ភ្នែក</p>
+                <p class="example">Her eyes are brown.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Eye"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="body-parts" data-word="ear"><span class="category">Body
+                    Parts</span>
+                <h2 class="word">Ear</h2>
+                <p class="meaning">ត្រចៀក</p>
+                <p class="example">I listen with my ears.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Ear"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="body-parts" data-word="nose"><span class="category">Body
+                    Parts</span>
+                <h2 class="word">Nose</h2>
+                <p class="meaning">ច្រមុះ</p>
+                <p class="example">He has a small nose.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Nose"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="body-parts" data-word="mouth"><span class="category">Body
+                    Parts</span>
+                <h2 class="word">Mouth</h2>
+                <p class="meaning">មាត់</p>
+                <p class="example">Please open your mouth.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Mouth"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="body-parts" data-word="tooth"><span class="category">Body
+                    Parts</span>
+                <h2 class="word">Tooth</h2>
+                <p class="meaning">ធ្មេញ</p>
+                <p class="example">Brush each tooth carefully.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Tooth"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="body-parts" data-word="neck"><span class="category">Body
+                    Parts</span>
+                <h2 class="word">Neck</h2>
+                <p class="meaning">ក</p>
+                <p class="example">He wears a scarf around his neck.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Neck"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="body-parts" data-word="arm"><span class="category">Body
+                    Parts</span>
+                <h2 class="word">Arm</h2>
+                <p class="meaning">ដៃខាងលើ</p>
+                <p class="example">She hurt her arm while playing.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Arm"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="body-parts" data-word="hand"><span class="category">Body
+                    Parts</span>
+                <h2 class="word">Hand</h2>
+                <p class="meaning">ដៃ</p>
+                <p class="example">Raise your hand to answer.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Hand"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="body-parts" data-word="finger"><span class="category">Body
+                    Parts</span>
+                <h2 class="word">Finger</h2>
+                <p class="meaning">ម្រាមដៃ</p>
+                <p class="example">She cut her finger.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Finger"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="body-parts" data-word="chest"><span class="category">Body
+                    Parts</span>
+                <h2 class="word">Chest</h2>
+                <p class="meaning">ទ្រូង</p>
+                <p class="example">Take a deep breath into your chest.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Chest"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="body-parts" data-word="stomach"><span class="category">Body
+                    Parts</span>
+                <h2 class="word">Stomach</h2>
+                <p class="meaning">ពោះ</p>
+                <p class="example">My stomach hurts after eating too much.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Stomach"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="body-parts" data-word="back"><span class="category">Body
+                    Parts</span>
+                <h2 class="word">Back</h2>
+                <p class="meaning">ខ្នង</p>
+                <p class="example">Please keep your back straight.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Back"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="body-parts" data-word="leg"><span class="category">Body
+                    Parts</span>
+                <h2 class="word">Leg</h2>
+                <p class="meaning">ជើង</p>
+                <p class="example">He injured his leg.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Leg"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="body-parts" data-word="knee"><span class="category">Body
+                    Parts</span>
+                <h2 class="word">Knee</h2>
+                <p class="meaning">ជង្គង់</p>
+                <p class="example">My knee hurts after running.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Knee"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="body-parts" data-word="foot"><span class="category">Body
+                    Parts</span>
+                <h2 class="word">Foot</h2>
+                <p class="meaning">ប្រអប់ជើង</p>
+                <p class="example">My foot is inside the shoe.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Foot"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="body-parts" data-word="toe"><span class="category">Body
+                    Parts</span>
+                <h2 class="word">Toe</h2>
+                <p class="meaning">ម្រាមជើង</p>
+                <p class="example">I hurt my toe on the chair.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Toe"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="clothes" data-word="jacket">
+                <span class="category">Clothes</span>
+                <h2 class="word">Jacket</h2>
+                <p class="meaning">អាវក្រៅ</p>
+                <p class="example">Wear a jacket when it is cold.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Jacket"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="colors" data-word="purple">
+                <span class="category">Colors</span>
+                <h2 class="word">Purple</h2>
+                <p class="meaning">ពណ៌ស្វាយ</p>
+                <p class="example">Her favorite color is purple.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Purple"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="numbers" data-word="hundred">
+                <span class="category">Numbers</span>
+                <h2 class="word">Hundred</h2>
+                <p class="meaning">មួយរយ</p>
+                <p class="example">There are one hundred students.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Hundred"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="time-date" data-word="tomorrow">
+                <span class="category">Time &amp; Date</span>
+                <h2 class="word">Tomorrow</h2>
+                <p class="meaning">ថ្ងៃស្អែក</p>
+                <p class="example">We will meet tomorrow.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Tomorrow"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="animals" data-word="elephant">
+                <span class="category">Animals</span>
+                <h2 class="word">Elephant</h2>
+                <p class="meaning">ដំរី</p>
+                <p class="example">The elephant is a large animal.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Elephant"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="places-town" data-word="hospital">
+                <span class="category">Places in Town</span>
+                <h2 class="word">Hospital</h2>
+                <p class="meaning">មន្ទីរពេទ្យ</p>
+                <p class="example">The hospital is near the market.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Hospital"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="transportation" data-word="bicycle">
+                <span class="category">Transportation</span>
+                <h2 class="word">Bicycle</h2>
+                <p class="meaning">កង់</p>
+                <p class="example">I ride my bicycle to school.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Bicycle"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="hobbies" data-word="painting">
+                <span class="category">Hobbies</span>
+                <h2 class="word">Painting</h2>
+                <p class="meaning">ការគូរគំនូរ</p>
+                <p class="example">Painting is my favorite hobby.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Painting"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="hobbies" data-word="reading">
+                <span class="category">Hobbies</span>
+                <h2 class="word">Reading</h2>
+                <p class="meaning">ការអានសៀវភៅ</p>
+                <p class="example">Reading helps me learn new words.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Reading"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="hobbies" data-word="cooking">
+                <span class="category">Hobbies</span>
+                <h2 class="word">Cooking</h2>
+                <p class="meaning">ការធ្វើម្ហូប</p>
+                <p class="example">Cooking is a useful and enjoyable hobby.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Cooking"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="hobbies" data-word="dancing">
+                <span class="category">Hobbies</span>
+                <h2 class="word">Dancing</h2>
+                <p class="meaning">ការរាំ</p>
+                <p class="example">Dancing makes her feel happy.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Dancing"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="hobbies" data-word="swimming">
+                <span class="category">Hobbies</span>
+                <h2 class="word">Swimming</h2>
+                <p class="meaning">ការហែលទឹក</p>
+                <p class="example">Swimming is my favorite weekend hobby.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Swimming"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="hobbies" data-word="music">
+                <span class="category">Hobbies</span>
+                <h2 class="word">Music</h2>
+                <p class="meaning">តន្ត្រី</p>
+                <p class="example">I listen to music in my free time.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Music"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="hobbies" data-word="singing">
+                <span class="category">Hobbies</span>
+                <h2 class="word">Singing</h2>
+                <p class="meaning">ការច្រៀង</p>
+                <p class="example">Singing makes me feel relaxed.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Singing"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="hobbies" data-word="playing guitar">
+                <span class="category">Hobbies</span>
+                <h2 class="word">Playing Guitar</h2>
+                <p class="meaning">ការលេងហ្គីតា</p>
+                <p class="example">He enjoys playing guitar after work.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Playing guitar"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="hobbies" data-word="drawing">
+                <span class="category">Hobbies</span>
+                <h2 class="word">Drawing</h2>
+                <p class="meaning">ការគូររូប</p>
+                <p class="example">Drawing is a creative hobby.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Drawing"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="hobbies" data-word="photography">
+                <span class="category">Hobbies</span>
+                <h2 class="word">Photography</h2>
+                <p class="meaning">ការថតរូប</p>
+                <p class="example">Photography helps me remember special moments.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Photography"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="hobbies" data-word="gardening">
+                <span class="category">Hobbies</span>
+                <h2 class="word">Gardening</h2>
+                <p class="meaning">ការដាំដំណាំ</p>
+                <p class="example">Gardening is peaceful and enjoyable.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Gardening"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="hobbies" data-word="writing">
+                <span class="category">Hobbies</span>
+                <h2 class="word">Writing</h2>
+                <p class="meaning">ការសរសេរ</p>
+                <p class="example">Writing helps me express my ideas.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Writing"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="hobbies" data-word="blogging">
+                <span class="category">Hobbies</span>
+                <h2 class="word">Blogging</h2>
+                <p class="meaning">ការសរសេរប្លុក</p>
+                <p class="example">Blogging is a fun way to share stories.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Blogging"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="hobbies" data-word="gaming">
+                <span class="category">Hobbies</span>
+                <h2 class="word">Gaming</h2>
+                <p class="meaning">ការលេងហ្គេម</p>
+                <p class="example">Gaming can be fun when you manage your time.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Gaming"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="hobbies" data-word="watching movies">
+                <span class="category">Hobbies</span>
+                <h2 class="word">Watching Movies</h2>
+                <p class="meaning">ការមើលភាពយន្ត</p>
+                <p class="example">Watching movies helps me relax.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Watching movies"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="hobbies" data-word="traveling">
+                <span class="category">Hobbies</span>
+                <h2 class="word">Traveling</h2>
+                <p class="meaning">ការធ្វើដំណើរ</p>
+                <p class="example">Traveling allows me to discover new places.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Traveling"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="hobbies" data-word="collecting">
+                <span class="category">Hobbies</span>
+                <h2 class="word">Collecting</h2>
+                <p class="meaning">ការប្រមូល</p>
+                <p class="example">Collecting stamps is an interesting hobby.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Collecting"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="hobbies" data-word="knitting">
+                <span class="category">Hobbies</span>
+                <h2 class="word">Knitting</h2>
+                <p class="meaning">ការប៉ាក់</p>
+                <p class="example">My grandmother enjoys knitting.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Knitting"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="hobbies" data-word="hiking">
+                <span class="category">Hobbies</span>
+                <h2 class="word">Hiking</h2>
+                <p class="meaning">ការដើរឡើងភ្នំ</p>
+                <p class="example">Hiking is a healthy outdoor hobby.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Hiking"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="sports" data-word="football">
+                <span class="category">Sports</span>
+                <h2 class="word">Football</h2>
+                <p class="meaning">បាល់ទាត់</p>
+                <p class="example">They play football after class.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Football"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="jobs" data-word="teacher">
+                <span class="category">Jobs</span>
+                <h2 class="word">Teacher</h2>
+                <p class="meaning">គ្រូបង្រៀន</p>
+                <p class="example">My teacher explains the lesson clearly.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Teacher"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="travel" data-word="passport">
+                <span class="category">Travel</span>
+                <h2 class="word">Passport</h2>
+                <p class="meaning">លិខិតឆ្លងដែន</p>
+                <p class="example">Keep your passport in a safe place.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Passport"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="nature" data-word="forest">
+                <span class="category">Nature</span>
+                <h2 class="word">Forest</h2>
+                <p class="meaning">ព្រៃឈើ</p>
+                <p class="example">Many birds live in the forest.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Forest"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="health" data-word="healthy">
+                <span class="category">Health</span>
+                <h2 class="word">Healthy</h2>
+                <p class="meaning">មានសុខភាពល្អ</p>
+                <p class="example">Eating vegetables helps us stay healthy.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Healthy"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="shopping" data-word="price">
+                <span class="category">Shopping</span>
+                <h2 class="word">Price</h2>
+                <p class="meaning">តម្លៃ</p>
+                <p class="example">What is the price of this shirt?</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Price"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+            <article class="word-card" data-category="technology" data-word="keyboard">
+                <span class="category">Technology</span>
+                <h2 class="word">Keyboard</h2>
+                <p class="meaning">ក្ដារចុច</p>
+                <p class="example">I type the answer on my keyboard.</p>
+                <div class="card-actions"><button class="speak" type="button" data-speak="Keyboard"><i
+                            class="fa-solid fa-volume-high"></i> Listen</button><button class="favorite"
+                        type="button"><i class="fa-regular fa-heart"></i> Favorite</button></div>
+            </article>
+        </section>
+        <p class="empty" id="emptyState">No vocabulary matches your search.</p>
+
+    </main>
+
+    <script>
+        const cards = document.querySelectorAll(".word-card");
+        const search = document.getElementById("wordSearch");
+        const categoryFilter = document.getElementById("categoryFilter");
+        const emptyState = document.getElementById("emptyState");
+        let activeCategory = "all";
+
+        const categoryNames = {
+            "daily-life": "Daily Life",
+            family: "Family",
+            school: "School",
+            "food-drinks": "Food & Drinks",
+            places: "Places",
+            weather: "Weather",
+            feelings: "Feelings",
+            "house-home": "House & Home",
+            "body-parts": "Body Parts",
+            clothes: "Clothes",
+            colors: "Colors",
+            numbers: "Numbers",
+            "time-date": "Time & Date",
+            animals: "Animals",
+            "places-town": "Places in Town",
+            transportation: "Transportation",
+            hobbies: "Hobbies",
+            sports: "Sports",
+            jobs: "Jobs",
+            travel: "Travel",
+            nature: "Nature",
+            health: "Health",
+            shopping: "Shopping",
+            technology: "Technology"
+        };
+
+        function updateWords() {
+            const term = search.value.trim().toLowerCase();
+            let visible = 0;
+            cards.forEach((card) => {
+                const matchesCategory = activeCategory === "all" || card.dataset.category === activeCategory;
+                const matchesSearch = card.dataset.word.includes(term);
+                const show = matchesCategory && matchesSearch;
+                card.classList.toggle("hidden", !show);
+                if (show) visible += 1;
+            });
+            emptyState.style.display = visible ? "none" : "block";
+        }
+
+        search.addEventListener("input", updateWords);
+        categoryFilter.addEventListener("change", () => {
+            activeCategory = categoryFilter.value;
+            updateWords();
+        });
+
+        document.querySelectorAll(".speak").forEach((button) => button.addEventListener("click", () => {
+            window.speechSynthesis.cancel();
+            const speech = new SpeechSynthesisUtterance(button.dataset.speak);
+            speech.lang = "en-US";
+            speech.rate = .85;
+            window.speechSynthesis.speak(speech);
+        }));
+
+        document.querySelectorAll(".favorite").forEach((button) => button.addEventListener("click", () => {
+            const active = button.classList.toggle("active");
+            button.innerHTML = active ? '<i class="fa-solid fa-heart"></i> Saved' : '<i class="fa-regular fa-heart"></i> Favorite';
+        }));
+
+    </script>
+</body>
+
+</html>
